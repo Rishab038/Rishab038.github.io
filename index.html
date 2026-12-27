@@ -1,464 +1,1174 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style-copy.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rishab Agarwal, Software, Cloud & Infrastructure Engineer</title>
+<meta name="description" content="Rishab Agarwal builds production systems in Java, Python and React and runs the AWS and Kubernetes infrastructure they live on. Associate System Engineer at IBM, Bangalore.">
+<meta property="og:title" content="Rishab Agarwal, Software, Cloud & Infrastructure Engineer">
+<meta property="og:description" content="A working model of my stack, floating above the clouds. Send a request through it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rishab038.github.io/">
+<link rel="canonical" href="https://rishab038.github.io/">
+<meta name="theme-color" content="#a9cdf0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101a33'/%3E%3Cpath d='M16 5l8.6 4.1 2.1 9.3-6 7.5h-9.4l-6-7.5 2.1-9.3z' fill='%23ff5a1f'/%3E%3C/svg%3E">
+<script>
+/* Set day or night before first paint. The station runs on Bangalore time unless the visitor has picked a mode. */
+(function () {
+  var saved = null, q = /[?&]mode=(day|night)/.exec(location.search);
+  try { saved = localStorage.getItem('sky'); } catch (e) {}
+  var ist = new Date(Date.now() + 330 * 6e4), h = ist.getUTCHours() + ist.getUTCMinutes() / 60;
+  var mode = q ? q[1] : (saved === 'day' || saved === 'night') ? saved : (h >= 6 && h < 18.5 ? 'day' : 'night');
+  document.documentElement.className = mode + ' js';
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1a35; --ink-2:#43506e; --mist:#eef3fa; --mist-0:rgba(238,243,250,0);
+  --line:rgba(15,26,53,.16); --accent:#c93a05; --btn:#0f1a35; --btn-ink:#fff; --plate:#ffffff;
+  --sky-a:#5d9ce0; --sky-b:#bcd9f3; --sky-c:#ffeedd;
+  --wide:125%;
+  --gut:clamp(20px,4.4vw,72px);
+  --col:min(520px,37vw);
+  color-scheme:light;
+}
+html.night{
+  --ink:#eef2fc; --ink-2:#a8b5d4; --mist:#0a1026; --mist-0:rgba(10,16,38,0);
+  --line:rgba(200,215,255,.18); --accent:#ff8a57; --btn:#ff6a2e; --btn-ink:#160a04; --plate:#1c2750;
+  --sky-a:#050918; --sky-b:#101c44; --sky-c:#2a3a66;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.58;color:var(--ink);
+  background:linear-gradient(var(--sky-a),var(--sky-b) 55%,var(--sky-c)) fixed;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;transition:color .8s;
+}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+ul,ol{list-style:none}
+::selection{background:#ff5a1f;color:#160a04}
 
-  <body>
+/* ---------- layers ---------- */
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y;opacity:0;transition:opacity 1.1s;cursor:grab}
+#sky.on{opacity:1}
+#sky.drag{cursor:grabbing}
+#sky.hot{cursor:pointer}
+/* a bank of cloud behind the text: solid under the words, gone before it reaches the station */
+#bank{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:var(--bank,0)}
+#bank::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--mist) 0,var(--mist) calc(var(--gut) + var(--col)),var(--mist-0) calc(var(--gut) + var(--col) + 21vw));background:linear-gradient(90deg,var(--mist) 0,var(--mist) calc(var(--gut) + var(--col) - 4vw),color-mix(in srgb,var(--mist) 95%,transparent) calc(var(--gut) + var(--col) + -1vw),color-mix(in srgb,var(--mist) 84%,transparent) calc(var(--gut) + var(--col) + 2vw),color-mix(in srgb,var(--mist) 62%,transparent) calc(var(--gut) + var(--col) + 6vw),color-mix(in srgb,var(--mist) 36%,transparent) calc(var(--gut) + var(--col) + 10vw),color-mix(in srgb,var(--mist) 15%,transparent) calc(var(--gut) + var(--col) + 14.5vw),color-mix(in srgb,var(--mist) 4%,transparent) calc(var(--gut) + var(--col) + 19vw),var(--mist-0) calc(var(--gut) + var(--col) + 24vw));transition:opacity .8s}
+main{position:relative;z-index:2;pointer-events:none}
+main a,main button,main p,main h1,main h2,main h3,main dl,main ul,main ol{pointer-events:auto}
 
-    <nav id="desktop-nav">
-      <div class="logo">Rishab Agarwal</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
+/* ---------- top bar ---------- */
+.bar{position:fixed;z-index:10;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut);pointer-events:none}
+/* text scrolling up fades out before it reaches the name */
+.bar::before{content:"";position:absolute;left:0;top:0;width:calc(var(--gut) + var(--col));height:104px;background:linear-gradient(var(--mist) 58%,var(--mist-0));-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);opacity:var(--bank,0)}
+.bar>*{pointer-events:auto;position:relative}
+.me{font-stretch:var(--wide);font-weight:650;font-size:16px;text-decoration:none;opacity:var(--bank,0);transition:color .8s}
+.nav{display:flex;align-items:center;gap:4px;background:var(--plate);border-radius:999px;padding:5px;transition:background .8s}
+.nav a{font-size:15px;font-weight:500;text-decoration:none;padding:8px 15px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.nav a[aria-current]{background:var(--btn);color:var(--btn-ink)}
+.right{display:flex;gap:10px;align-items:center}
+.sw{position:relative;display:block;width:76px;height:44px;border-radius:999px;background:var(--plate);transition:background .8s;flex:none}
+.sw i{position:absolute;top:6px;left:6px;width:32px;height:32px;border-radius:50%;background:#ffb547;transition:transform .5s cubic-bezier(.3,.9,.3,1),background .5s;overflow:hidden}
+.sw i::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--plate);left:32px;top:-10px;transition:left .5s cubic-bezier(.3,.9,.3,1),top .5s}
+.night .sw i{transform:translateX(32px);background:#dfe7ff}
+.night .sw i::after{left:11px;top:-4px}
+.menu{display:none;height:44px;padding:0 18px;border-radius:999px;background:var(--plate);font-weight:600;font-size:15px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--gut) clamp(34px,6vh,64px);position:relative}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,var(--mist) 0,var(--mist-0) 60%);
+  background:radial-gradient(ellipse 62% 92% at 0% 100%,color-mix(in srgb,var(--mist) 88%,transparent) 0,color-mix(in srgb,var(--mist) 62%,transparent) 46%,var(--mist-0) 100%)}
+h1,.role,.hint{width:fit-content}
+h1{font-stretch:var(--wide);font-weight:640;font-size:clamp(43px,7.3vw,122px);line-height:.94;letter-spacing:-.035em;margin-left:-.05em}
+h1 span{display:block}
+.role{font-stretch:112%;font-weight:600;font-size:clamp(18px,1.6vw,24px);line-height:1.3;margin-top:26px}
+.lead{max-width:min(47ch,37vw);margin-top:10px;color:var(--ink-2);text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:620;font-size:16px;text-decoration:none;background:var(--btn);color:var(--btn-ink);transition:transform .15s,background .8s,color .8s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+.btn.alt{background:var(--plate);color:var(--ink)}
+.hint{margin-top:22px;font-size:15px;color:var(--ink-2)}
+
+/* labels pinned to the station in the hero */
+#tags{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .3s}
+#tags.on{opacity:1}
+#tags a{position:absolute;left:0;top:0;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--plate);padding:6px 13px;border-radius:999px;white-space:nowrap;pointer-events:none;will-change:transform;transition:background .8s,color .8s}
+#tags.on a{pointer-events:auto}
+#tags a::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:var(--stem,15px);background:var(--plate)}
+#tags a:hover{background:var(--btn);color:var(--btn-ink)}
+
+/* ---------- stops ---------- */
+.stop{min-height:118vh;display:flex;flex-direction:column;justify-content:center;padding:110px var(--gut);width:calc(var(--gut)*2 + var(--col))}
+h2,h3.big{font-stretch:var(--wide);font-weight:640;font-size:clamp(31px,3.5vw,54px);line-height:1.02;letter-spacing:-.028em;text-wrap:balance}
+.sub{font-weight:600;font-size:19px;margin-top:14px;line-height:1.35}
+.when{color:var(--ink-2)}
+.say{color:var(--ink-2);margin-top:14px;text-wrap:pretty}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dl.duty{margin-top:26px}
+dl.duty div{padding:15px 0;border-top:1px solid var(--line)}
+dl.duty dt{font-weight:650}
+dl.duty dd{color:var(--ink-2);font-size:16px;line-height:1.52;margin-top:2px;text-wrap:pretty}
+.skills{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-top:26px}
+.skills li{border-top:1px solid var(--line);padding:10px 0;font-weight:560;font-size:17px;line-height:1.35}
+.skills li small{display:block;font-size:14px;font-weight:400;color:var(--ink-2)}
+.skills li[data-part]{cursor:pointer;transition:color .15s,padding .2s}
+.skills li[data-part]:hover{color:var(--accent);padding-left:8px}
+.uses{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-weight:560;line-height:1.7}
+.uses span{white-space:nowrap}
+.uses span:not(:last-child)::after{content:", ";font-weight:400;white-space:normal}
+.edu{margin-top:24px}
+.edu>li{border-top:1px solid var(--line);padding:14px 0}
+.edu b{font-weight:640;display:block;line-height:1.35}
+.edu span,.edu a{color:var(--ink-2);font-size:16px}
+.edu a{color:var(--accent);font-weight:560;white-space:nowrap}
+h4{font-size:17px;font-weight:650;margin-top:30px}
+.reach{margin-top:28px}
+.reach li{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.reach a{flex:1;padding:16px 0;font-weight:600;font-size:clamp(17px,1.45vw,21px);text-decoration:none;overflow-wrap:anywhere}
+.reach a:hover{color:var(--accent)}
+.reach button{font-size:15px;font-weight:600;color:var(--accent);min-height:44px;padding:0 4px}
+.foot{margin-top:34px;font-size:15px;color:var(--ink-2)}
+
+/* ---------- live readout + hover name ---------- */
+#read{position:fixed;z-index:8;right:var(--gut);bottom:clamp(20px,4vh,40px);width:min(400px,calc(100vw - 40px));background:var(--plate);border-radius:16px;padding:16px 20px;opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s,background .8s;pointer-events:none}
+#read.on{opacity:1;transform:none}
+#read p{font-weight:560;line-height:1.4;font-size:16px}
+#read ol{display:none;gap:6px;margin-bottom:12px}
+#read.trace ol{display:flex}
+#read li{flex:1;font-size:13px;font-weight:600;color:var(--ink-2);padding-top:9px;position:relative;transition:color .2s}
+#read li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:2px;background:var(--line);transition:background .25s}
+#read li.ok{color:var(--ink)}
+#read li.ok::before{background:#ff5a1f}
+#name{position:fixed;z-index:9;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--mist);font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .12s}
+#name.on{opacity:1}
+
+@media (max-width:1100px) and (min-width:861px){
+  .nav a{padding:8px 11px;font-size:14px}
+}
+/* ---------- phones and small tablets: scene on top, text on a sheet below ---------- */
+@media (max-width:860px){
+  :root{--col:100%}
+  #bank{display:none}
+  .bar{padding:12px 16px}
+  .me{opacity:0;pointer-events:none}
+  .bar::before{display:none}
+  .menu{display:block}
+  .nav{position:absolute;top:66px;right:16px;flex-direction:column;align-items:stretch;border-radius:20px;padding:8px;min-width:190px;display:none}
+  .nav.open{display:flex}
+  .nav a{padding:12px 16px;font-size:17px}
+  .hero{padding:90px 20px 30px}
+  .hero::before{background:linear-gradient(0deg,var(--mist) 0,var(--mist-0) 68%);background:linear-gradient(0deg,var(--mist) 0,color-mix(in srgb,var(--mist) 90%,transparent) 44%,var(--mist-0) 68%)}
+  h1{font-size:clamp(40px,12.6vw,84px)}
+  .role{margin-top:16px}
+  .lead{font-size:16px;margin-top:8px;max-width:47ch}
+  .cta{margin-top:18px}
+  .cta .btn{flex:1;padding:0 16px}
+  .hint{margin-top:14px;font-size:14px}
+  .stop{width:100%;min-height:0;padding:62vh 0 0;padding-top:62svh;display:block}
+  .body{position:relative;background:var(--mist);padding:6px 20px 44px;transition:background .8s}
+  .body::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:110px;background:linear-gradient(0deg,var(--mist),var(--mist-0));pointer-events:none}
+  .skills{column-gap:18px}
+  .skills li{font-size:16px}
+  #read{left:16px;right:16px;bottom:16px;width:auto}
+  #tags a{font-size:12.5px;padding:4px 10px}
+}
+@media (max-width:860px) and (min-width:600px){ .body{padding-left:40px;padding-right:40px} }
+@media (max-width:860px) and (max-height:520px) and (orientation:landscape){
+  .hero{padding:64px 24px 18px}
+  .hero::before{background:linear-gradient(90deg,var(--mist) 0,var(--mist) 34%,var(--mist-0) 66%)}
+  h1{font-size:clamp(34px,13vh,58px)}
+  .role{margin-top:10px;font-size:16px}.role,.lead{max-width:48vw}
+  .lead{font-size:15px;line-height:1.45}
+  .cta{margin-top:12px;max-width:48vw}.cta .btn{min-height:44px}
+  .hero .hint,#tags{display:none}
+}
+@media (max-width:360px){ .skills{grid-template-columns:1fr} }
+html.flat #tags,html.flat .needs3d{display:none!important}
+html:not(.js) .needs3d,html:not(.js) .sw{display:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+@media print{
+  #sky,#bank,.bar,#tags,#read,#name,.cta,.hint{display:none!important}
+  body{background:#fff;color:#000}.stop,.hero{min-height:0;width:auto;padding:16px 0}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="bank"></div>
+
+<header class="bar">
+  <a class="me" href="#top">Rishab Agarwal</a>
+  <div class="right">
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </nav>
-
-
-    <nav id="hamburger-nav">
-      <div class="logo">Rishab Agarwal</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-
-
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile-pic.png" alt="Rishab Agarwal profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Rishab Agarwal</h1>
-        <p class="section__text__p2">Frontend Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/Rishab-resume.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            target=”_blank”
-            onclick="window.open('https://www.linkedin.com/in/agarwalrishab038/' , '_blank').focus();"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="window.open('https://github.com/Rishab038' , '_blank').focus();"
-          />
-        </div>
-      </div>
-    </section>
-
-
-    <section id="about">
-
-      <p class="section__text__p1">Get To Know More</p>
-
-      <h1 class="title">About Me</h1>
-
-      <div class="section-container">
-
-        <div class="section__pic-container">
-          <img
-            src="./assets/about-pic.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-
-        <div class="about-details-container">
-          <div class="about-containers">
-
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>2+ years<br />Tutoring</p>
-            </div>
-
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>B.Tech. in Artificial Intelligence <br /> and Machine Learning</p>
-            </div>
-
-          </div>
-
-          <div class="text-container">
-            <p>
-              Hello! I'm a fresher software developer with a passion for frontend and Java development. 
-              Skilled in HTML, CSS, JavaScript, and Java, I enjoy creating dynamic and user-friendly web applications.
-               I'm eager to learn, collaborate, and contribute to innovative projects.
-              <br>
-              In my free time, I explore new tech trends and work on personal projects.
-              I'm currently seeking opportunities to apply my skills and grow in a professional setting. 
-              Let's connect and build something great together!
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-
-    </section>
-
-
-    <section id="experience">
-
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-
-      <div class="experience-details-container">
-
-        <div class="about-containers">
-
-          <div class="details-container">
-
-            <h2 class="experience-sub-title">Frontend Development</h2>
-
-            <div class="article-container">
-
-              <article>
-
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-
-                <div>
-                  <h3>HTML</h3>
-                  <p>Experienced</p>
-                </div>
-
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>SASS</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JavaScript</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>React</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Bootstrap</h3>
-                  <p>Beginner</p>
-                </div>
-              </article>
-
-            </div>
-          </div>
-
-          <div class="details-container">
-
-            <h2 class="experience-sub-title">Frontend Development</h2>
-
-            <div class="article-container">
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>PostgreSQL</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Node JS</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Express JS</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-
-    </section>
-
-
-    <section id="projects">
-
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-
-      <div class="experience-details-container">
-
-        <div class="about-containers">
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project One</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project Two</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project Three</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-
-    </section>
-
-    <hr />
-
-
-    <section id="contact">
-
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-
-      <div class="contact-info-upper-container">
-
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:Rishabagarwal038@gmail.com">Rishabagarwal038@gmail.com</a></p>
-        </div>
-
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/agarwalrishab038/"  target="_blank">LinkedIn</a></p>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-      <p>Copyright &#169; 2024 Rishab Agarwal. All Rights Reserved.</p>
-    </footer>
-
-
-    <script src="script.js"></script>
-  </body>
-
+    <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Night mode"><i></i></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top" data-shot="hero">
+    <h1><span>Rishab</span> <span>Agarwal</span></h1>
+    <p class="role">Software, Cloud &amp; Infrastructure Engineer</p>
+    <p class="lead">I build production systems in Java, Python and React, then run the cloud they live on. More than four years in, currently at IBM in Bangalore<span id="clock"></span>.</p>
+    <div class="cta">
+      <button class="btn needs3d" id="send">Send a request</button>
+      <a class="btn alt" href="mailto:rishabagarwal038@gmail.com">Email me</a>
+    </div>
+    <p class="hint needs3d">This station is my stack. Drag to look around, click anything on it.</p>
+  </section>
+
+  <section id="experience" aria-labelledby="h-exp">
+    <h2 class="vh" id="h-exp">Experience</h2>
+    <article class="stop" data-shot="ibm"><div class="body">
+      <h3 class="big">IBM</h3>
+      <p class="sub">Associate System Engineer<br><span class="when">March 2025 to present, Bangalore</span></p>
+      <dl class="duty">
+        <div><dt>Services</dt><dd>Build and maintain Java 17+ (Spring Boot, Hibernate, Spring Security) and Python microservices with React and TypeScript front ends. Write the design docs and the REST and GraphQL APIs.</dd></div>
+        <div><dt>Infrastructure</dt><dd>Provision and manage AWS EKS/ECS, Kubernetes and multi-cloud infrastructure with Terraform, Helm and Ansible, delivered through Jenkins, GitHub Actions and Argo CD.</dd></div>
+        <div><dt>Incidents</dt><dd>Triage, change management and root-cause analysis across servers, load balancers, firewalls and databases, using Splunk, Dynatrace and runbooks.</dd></div>
+        <div><dt>AI-assisted development</dt><dd>Use Copilot and Claude Code to speed up refactoring, JUnit, TestNG and Playwright testing, and capacity analysis, with security and data-privacy checks enforced.</dd></div>
+      </dl>
+    </div></article>
+    <article class="stop" data-shot="freelance"><div class="body">
+      <h3 class="big">Freelance</h3>
+      <p class="sub">Software Developer, remote<br><span class="when">2022 to February 2025</span></p>
+      <dl class="duty">
+        <div><dt>Delivered</dt><dd>Full-stack web and mobile apps in Java, Spring Boot, Python, React, TypeScript and Node.js, with PostgreSQL, MySQL and MongoDB on AWS (EC2, S3, IAM).</dd></div>
+        <div><dt>Built in</dt><dd>REST APIs, role-based auth, Stripe payments and LLM and vector-search features, backed by automated tests and Dockerized CI/CD.</dd></div>
+        <div><dt>With clients</dt><dd>Requirements, database schema design, performance tuning and code reviews.</dd></div>
+      </dl>
+    </div></article>
+  </section>
+
+  <section id="stack" aria-labelledby="h-stack">
+    <h2 class="vh" id="h-stack">Technical skills</h2>
+    <article class="stop" data-shot="services" id="services"><div class="body">
+      <h3 class="big">Languages &amp; frameworks</h3>
+      <p class="say needs3d">Every pod on this deck is one of these. Click one to take it down and watch it get rescheduled.</p>
+      <ul class="skills">
+        <li data-part="Java 17+">Java 17+</li><li data-part="Spring Boot">Spring Boot</li>
+        <li data-part="Spring Security">Spring Security</li><li data-part="Hibernate">Hibernate</li>
+        <li data-part="Python">Python</li><li data-part="TypeScript">TypeScript</li>
+        <li data-part="JavaScript">JavaScript</li><li data-part="React.js">React.js</li>
+        <li data-part="Node.js">Node.js</li><li data-part="REST">REST</li>
+        <li data-part="GraphQL">GraphQL</li><li data-part="WebSockets">WebSockets</li>
+      </ul>
+    </div></article>
+    <article class="stop" data-shot="gateway" id="gateway"><div class="body">
+      <h3 class="big">Cloud, IaC &amp; networking</h3>
+      <p class="say needs3d">All traffic enters through these rings, then gets balanced across the services deck.</p>
+      <ul class="skills">
+        <li data-part="gate">AWS<small>EKS, ECS, EC2, S3, IAM</small></li><li>GCP</li>
+        <li data-part="cluster">Kubernetes</li><li data-part="containers">Docker</li>
+        <li>Terraform</li><li>Helm</li>
+        <li>Ansible</li><li data-part="gate">Load balancing</li>
+        <li data-part="shield">Firewalls</li><li>LAN/WAN</li>
+      </ul>
+    </div></article>
+    <article class="stop" data-shot="pipeline" id="pipeline"><div class="body">
+      <h3 class="big">CI/CD, testing &amp; observability</h3>
+      <p class="say needs3d">Crates roll through build, test and deploy. The mast watches everything else.</p>
+      <ul class="skills">
+        <li data-part="build">Jenkins</li><li data-part="build">GitHub Actions</li>
+        <li data-part="deploy">Argo CD</li><li data-part="build">Maven</li>
+        <li>Git</li><li data-part="test">JUnit</li>
+        <li data-part="test">TestNG</li><li data-part="test">Playwright</li>
+        <li data-part="Splunk">Splunk</li><li data-part="Dynatrace">Dynatrace</li>
+        <li data-part="Prometheus">Prometheus</li>
+      </ul>
+    </div></article>
+    <article class="stop" data-shot="data" id="data"><div class="body">
+      <h3 class="big">Databases &amp; AI engineering</h3>
+      <p class="say needs3d">Four silos, four databases. The cloud of points is a vector index, so click it to run a nearest-neighbour search.</p>
+      <ul class="skills">
+        <li data-part="PostgreSQL">PostgreSQL</li><li data-part="MySQL">MySQL</li>
+        <li data-part="Oracle">Oracle</li><li data-part="MongoDB">MongoDB</li>
+        <li data-part="vector">Vector search</li><li>Databricks</li>
+        <li>Copilot</li><li>Claude Code</li>
+        <li>Prompt engineering</li><li>Responsible AI</li>
+      </ul>
+    </div></article>
+  </section>
+
+  <section id="projects" aria-labelledby="h-proj">
+    <h2 class="vh" id="h-proj">Projects</h2>
+    <article class="stop" data-shot="billing"><div class="body">
+      <h3 class="big">Billing &amp; Inventory</h3>
+      <p class="sub">Mobile app</p>
+      <p class="say">Tracks stock, raises invoices and takes Stripe payments. It runs on fault-tolerant REST APIs and ships through automated CI/CD.</p>
+      <p class="uses"><span>Java 17+</span><span>Spring Boot</span><span>React Native</span><span>PostgreSQL</span><span>AWS</span></p>
+    </div></article>
+    <article class="stop" data-shot="social"><div class="body">
+      <h3 class="big">Social &amp; Community Platforms</h3>
+      <p class="sub">Full-stack web apps</p>
+      <p class="say">Live updates over WebSockets and role-based access control, covered by Playwright and JUnit tests.</p>
+      <p class="uses"><span>React.js</span><span>TypeScript</span><span>Node.js</span><span>MongoDB</span><span>Docker</span></p>
+    </div></article>
+  </section>
+
+  <section id="education" class="stop" data-shot="education" aria-labelledby="h-edu"><div class="body">
+    <h2 id="h-edu">Education &amp; certifications</h2>
+    <ul class="edu">
+      <li><b>B.Tech, Artificial Intelligence &amp; Machine Learning</b><span>University of Engineering and Management, Kolkata, 2020 to 2024</span></li>
+      <li><b>AWS Certified Cloud Practitioner</b><span>Valid November 2025 to November 2028.</span> <a href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verify at AWS</a></li>
+      <li><b>freeCodeCamp</b><span>Responsive Web Design, JavaScript Algorithms and Data Structures, Front End Development Libraries</span></li>
+      <li><b>Languages</b><span>English and Hindi (fluent), Bengali (conversational), Spanish (beginner)</span></li>
+    </ul>
+  </div></section>
+
+  <section id="contact" class="stop" data-shot="contact" aria-labelledby="h-con"><div class="body">
+    <h2 id="h-con">Something to build, or something on fire?</h2>
+    <p class="say">I do both. Send me a message.</p>
+    <ul class="reach">
+      <li><a href="mailto:rishabagarwal038@gmail.com">rishabagarwal038@gmail.com</a><button id="copy" type="button">Copy</button></li>
+      <li><a href="tel:+918167515790">+91 81675 15790</a></li>
+      <li><a href="https://www.linkedin.com/in/agarwalrishab038/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Rishab038" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+    <p class="foot needs3d">P.S. There's a rubber duck somewhere on the station. It helps with debugging.</p>
+  </div></section>
+</main>
+
+<div id="tags" aria-hidden="true">
+  <a href="#services" data-at="services" tabindex="-1">Services</a>
+  <a href="#gateway" data-at="gateway" tabindex="-1">Gateway</a>
+  <a href="#pipeline" data-at="pipeline" tabindex="-1">Pipeline</a>
+  <a href="#data" data-at="data" tabindex="-1">Data &amp; AI</a>
+</div>
+<div id="name" aria-hidden="true"></div>
+<div id="read" role="status" aria-live="polite"><ol aria-hidden="true"><li>Gateway</li><li>Service</li><li>Database</li><li>Service</li><li>Reply</li></ol><p></p></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script>
+/* ============================================================
+   Page behaviour that works with or without WebGL
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+/* readout: one place for everything the station has to say */
+const readEl = $('#read'), readP = $('#read p'), readLi = $$('#read li');
+let readTimer = 0;
+function say(text, ms = 4200) {
+  readEl.classList.remove('trace');
+  readP.textContent = text; readEl.classList.add('on');
+  clearTimeout(readTimer); readTimer = setTimeout(() => readEl.classList.remove('on'), ms);
+}
+function trace(step, text) {
+  clearTimeout(readTimer);
+  readEl.classList.add('trace', 'on'); readP.textContent = text;
+  readLi.forEach((li, i) => li.classList.toggle('ok', i <= step));
+}
+
+/* day / night */
+const sw = $('#sw');
+let onMode = null;
+const isNight = () => root.classList.contains('night');
+function syncMode() {
+  sw.setAttribute('aria-checked', String(isNight()));
+  $('meta[name=theme-color]').content = isNight() ? '#0a1026' : '#a9cdf0';
+}
+sw.addEventListener('click', () => {
+  const night = !isNight();
+  root.classList.toggle('night', night); root.classList.toggle('day', !night);
+  try { localStorage.setItem('sky', night ? 'night' : 'day'); } catch (e) {}
+  syncMode(); if (onMode) onMode(night);
+});
+syncMode();
+
+/* Bangalore clock */
+const clockEl = $('#clock');
+function tickClock() {
+  const d = new Date(Date.now() + 330 * 6e4);
+  clockEl.textContent = `, where it's ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} right now`;
+}
+tickClock(); setInterval(tickClock, 15000);
+
+/* menu on phones */
+const nav = $('#nav'), menu = $('#menu');
+const setMenu = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', String(o)); menu.textContent = o ? 'Close' : 'Menu'; };
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.right')) setMenu(false); });
+
+/* copy email */
+$('#copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('rishabagarwal038@gmail.com'); b.textContent = 'Copied'; }
+  catch (err) { b.textContent = 'Select it to copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+});
+
+/* scroll position → which stop we are at. `at` is a float: 3.0 = parked at stop 3. */
+const stops = $$('[data-shot]');
+const navLinks = $$('.nav a');
+const small = () => innerWidth <= 860;
+let marks = [], at = 0;
+function measure() {
+  marks = stops.map(el => { const r = el.getBoundingClientRect(); return { top: r.top + scrollY, h: r.height }; });
+  readScroll();
+}
+function readScroll() {
+  const vh = innerHeight, y = scrollY;
+  /* a stop is "parked" while its block fills the middle of the screen; the camera only travels in between */
+  let v = 0;
+  for (let i = 1; i < marks.length; i++) {
+    const edge = marks[i].top - y, span = small() ? .42 : .6;
+    v += smooth(vh * (.5 + span), vh * (small() ? .3 : .12), edge);
+  }
+  at = v;
+  root.style.setProperty('--bank', smooth(.25, .8, v).toFixed(3));
+  const cur = stops[Math.round(v)], sec = cur && cur.closest('section').id;
+  navLinks.forEach(a => a.getAttribute('href') === '#' + sec ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+}
+addEventListener('scroll', readScroll, { passive: true });
+addEventListener('resize', measure);
+addEventListener('load', measure);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+measure();
+
+/* ============================================================
+   The station
+   ============================================================ */
+function station() {
+  const T = THREE, V = (x, y, z) => new T.Vector3(x, y, z);
+  const canvas = $('#sky');
+  const gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  if (!gl.capabilities.isWebGL2) throw new Error('WebGL 2 is not available');
+  canvas.addEventListener('webglcontextlost', () => { canvas.classList.remove('on'); root.classList.add('flat'); });
+  let dpr = Math.min(devicePixelRatio || 1, small() ? 1.6 : 1.75);
+  gl.setPixelRatio(dpr);
+  gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
+  gl.shadowMap.autoUpdate = false;
+  gl.toneMapping = T.ACESFilmicToneMapping;
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(30, 1, 1, 1200);
+
+  /* ---------- tweens ---------- */
+  const tweens = new Set();
+  const ease = { io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out: t => 1 - Math.pow(1 - t, 3), in: t => t * t * t, back: t => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2), lin: t => t };
+  function tween(dur, fn, e = ease.io) {
+    return new Promise(done => { if (RM) { fn(1); need(); return done(); } tweens.add({ t: 0, dur, fn, e, done }); });
+  }
+  const wait = s => new Promise(r => setTimeout(r, s * 1000));
+
+  /* ---------- sky, shared by the dome, the clouds and the reflections ---------- */
+  const U = { uN: { value: isNight() ? 1 : 0 }, uT: { value: 0 }, uSun: { value: V(.235, .036, -.97).normalize() }, uH: { value: null }, uLin: { value: 0 } };
+  const SKY = `
+    uniform float uN; uniform vec3 uSun;
+    vec3 skyCol(vec3 d){
+      float e = max(d.y, 0.), s = max(dot(d, uSun), 0.);
+      vec3 day = mix(vec3(1.,.90,.80), vec3(.62,.80,.955), smoothstep(-.01, .13, e));
+      day = mix(day, vec3(.20,.455,.80), smoothstep(.07, .50, e));
+      day = mix(day, vec3(1.,.945,.85), pow(s, 9.) * .42 + pow(s, 80.) * .45);
+      vec3 nite = mix(vec3(.105,.205,.40), vec3(.040,.092,.245), smoothstep(0., .17, e));
+      nite = mix(nite, vec3(.012,.026,.090), smoothstep(.10, .62, e));
+      nite = mix(nite, vec3(.93,.45,.22), pow(max(dot(normalize(vec3(d.x, 0., d.z)), normalize(vec3(uSun.x, 0., uSun.z))), 0.), 7.) * .62 * exp(-e * 19.));
+      return mix(day, nite, uN);
+    }`;
+  const skyMat = new T.ShaderMaterial({
+    side: T.BackSide, depthWrite: false, uniforms: U,
+    vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: SKY + `
+      varying vec3 vD; uniform float uT, uLin;
+      float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      void main(){
+        vec3 d = normalize(vD); vec3 c = skyCol(d);
+        float s = dot(d, uSun);
+        c = mix(c, vec3(1.,.995,.97), smoothstep(.99974, .99982, s) * (1. - uN));
+        vec3 m = normalize(vec3(-.42, .34, -.84)); float md = dot(d, m);
+        float disc = smoothstep(.9988, .99895, md);
+        vec3 mm = normalize(m + vec3(.028, .016, 0.)); disc *= 1. - smoothstep(.9982, .9986, dot(d, mm)) * .93;
+        c = mix(c, vec3(.96,.97,1.), disc * uN); c += vec3(.4,.52,.85) * pow(max(md, 0.), 260.) * .3 * uN;
+        if (uN > .01 && d.y > 0.) {
+          vec2 q = vec2(atan(d.x, d.z) * 38., d.y * 46.); vec2 id = floor(q); float r = h21(id);
+          vec2 o = vec2(h21(id + 7.1), h21(id + 3.7)) * .7 + .15; float dist = length((fract(q) - o) * vec2(sqrt(max(.05, 1. - d.y * d.y)) * 1.21, 1.));
+          float tw = .72 + .28 * sin(uT * (1. + r * 2.) + r * 60.);
+          c += vec3(.85,.92,1.) * step(.66, r) * smoothstep(.035 + .04 * h21(id + 9.), 0., dist) * tw * uN * smoothstep(.015, .09, d.y);
+        }
+        if (uLin > .5) c = pow(c, vec3(2.2)) * mix(.82, .75, uN);
+        gl_FragColor = vec4(c, 1.);
+      }`
+  });
+  const dome = new T.Mesh(new T.SphereGeometry(600, 48, 32), skyMat); dome.renderOrder = -2; dome.frustumCulled = false; scene.add(dome);
+
+  /* reflections come from the same sky */
+  const pm = new T.PMREMGenerator(gl);
+  const envs = [0, 1].map(n => {
+    const s = new T.Scene(), m = skyMat.clone();
+    m.uniforms = { uN: { value: n }, uT: { value: 0 }, uSun: U.uSun, uLin: { value: 1 } };
+    s.add(new T.Mesh(new T.SphereGeometry(10, 32, 16), m));
+    const f = new T.Mesh(new T.CircleGeometry(9.8, 24), new T.MeshBasicMaterial({ color: n ? 0x0d1734 : 0xe9eef8 })); f.rotation.x = -Math.PI / 2; f.position.y = -1.6; s.add(f);
+    return pm.fromScene(s, .02).texture;
+  });
+
+  /* ---------- cloud sea: tileable billow noise baked once, then displaced and lit ---------- */
+  const hrt = new T.WebGLRenderTarget(1024, 1024, { type: T.HalfFloatType, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, generateMipmaps: true, depthBuffer: false, anisotropy: 4 });
+  {
+    const s = new T.Scene(), c = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    s.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
+      vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+      fragmentShader: `varying vec2 vU;
+        vec2 h22(vec2 p){ vec3 a = fract(p.xyx * vec3(.1031,.1030,.0973)); a += dot(a, a.yzx + 33.33); return fract((a.xx + a.yz) * a.zy); }
+        float vn(vec2 p, float n){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+          return mix(mix(h22(mod(i,n)).x, h22(mod(i+vec2(1,0),n)).x, f.x), mix(h22(mod(i+vec2(0,1),n)).x, h22(mod(i+vec2(1,1),n)).x, f.x), f.y); }
+        float puff(vec2 p, float n){ vec2 i = floor(p), f = fract(p); float r = 0.;
+          for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){ vec2 g = vec2(x,y); vec2 q = mod(i+g, n); vec2 o = h22(q + n) * .8 + .1; float R = .62 + .36 * h22(q.yx + n * 3.).x; vec2 d = g+o-f; float b = sqrt(max(R*R - dot(d,d), 0.)); float k = max(.1 - abs(b - r), 0.) / .1; r = max(b, r) + k*k*.025; }
+          return r; }
+        void main(){
+          vec2 p = vU; p += (vec2(vn(vU*8., 8.), vn(vU*8.+4., 8.)) - .5) * .06 + (vec2(vn(vU*32., 32.), vn(vU*32.+9., 32.)) - .5) * .010;
+          float h = puff(p*5., 5.)*.60 + puff(p*11., 11.)*.36 + puff(p*24., 24.)*.20 + puff(p*53., 53.)*.095 + puff(p*110., 110.)*.04;
+          float big = vn(vU*4., 4.)*.65 + vn(vU*8.+2., 8.)*.35;
+          gl_FragColor = vec4(h, big, 0., 1.);
+        }` })));
+    gl.setRenderTarget(hrt); gl.render(s, c); gl.setRenderTarget(null);
+  }
+  U.uH.value = hrt.texture;
+  const SEA = `
+    uniform sampler2D uH; uniform float uT;
+    float seaH(vec2 p, float lod){
+      vec4 a = textureLod(uH, p / 96. + uT * vec2(.0005, .00024), lod);
+      float r = length(p);
+      return (a.r - .62) * mix(8.5, 13., smoothstep(40., 170., r)) + (a.g - .5) * mix(4., 17., smoothstep(20., 170., r));
+    }`;
+  const SEA_Y = -12.5;
+  {
+    const R = 150, S = 260, pos = [], idx = [];
+    for (let i = 0; i <= R; i++) { const r = 520 * Math.pow(i / R, 2.1); for (let j = 0; j < S; j++) { const a = j / S * Math.PI * 2 + (i & 1) * Math.PI / S; pos.push(Math.cos(a) * r, 0, Math.sin(a) * r); } }
+    for (let i = 0; i < R; i++) for (let j = 0; j < S; j++) { const a = i * S + j, b = i * S + (j + 1) % S, c = a + S, d = b + S; idx.push(a, b, c, b, d, c); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    const m = new T.Mesh(g, new T.ShaderMaterial({
+      uniforms: U, side: T.DoubleSide,
+      vertexShader: SEA + `varying vec3 vW; varying float vHt;
+        void main(){ vec3 p = position; float r = length(p.xz); float l = clamp(log2(max(r, 1.) / 26.), 0., 6.);
+          vHt = seaH(p.xz, l); p.y = vHt; vec4 w = modelMatrix * vec4(p, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: SKY + SEA + `varying vec3 vW; varying float vHt;
+        void main(){
+          vec3 vd = vW - cameraPosition; float dist = length(vd); vd /= dist;
+          float l = clamp(log2(dist / 55.), 0., 6.), e = .16 * exp2(l);
+          float h = seaH(vW.xz, l), hx = seaH(vW.xz + vec2(e, 0.), l), hz = seaH(vW.xz + vec2(0., e), l);
+          vec3 n = normalize(vec3(-(hx - h) / e, 1.25, -(hz - h) / e));
+          vec3 key = normalize(vec3(uSun.x, .62, uSun.z));
+          float dif = smoothstep(-.25, .95, dot(n, key)), up = n.y * .5 + .5;
+          float ao = clamp(.5 + (textureLod(uH, vW.xz / 96. + uT * vec2(.0005, .00024), l).r - textureLod(uH, vW.xz / 96. + uT * vec2(.0005, .00024), 6.5).r) * 1.9, 0., 1.);
+          float back = pow(max(dot(vd, uSun), 0.), 4.);
+          float t = clamp(ao * .62 + dif * .52 - .06, 0., 1.);
+          vec3 day = mix(vec3(.43,.575,.83), vec3(.72,.825,.955), smoothstep(0., .55, t));
+          day = mix(day, vec3(1.,.985,.955), smoothstep(.42, 1., t));
+          day += vec3(1.,.62,.32) * back * (.05 + dif * .16);
+          vec3 nite = mix(vec3(.018,.040,.120), vec3(.060,.125,.310), smoothstep(0., .6, t));
+          nite = mix(nite, vec3(.22,.36,.62), smoothstep(.5, 1.1, t) * .8);
+          nite += vec3(1.,.42,.18) * back * dif * .20;
+          float crest = ao;
+          float gl = exp(-dot(vW.xz, vW.xz) / 420.); nite += vec3(1.,.54,.27) * gl * (.03 + crest * .17);
+          vec3 c = mix(day, nite, uN);
+          vec3 hz3 = skyCol(normalize(vec3(vd.x, mix(.012, .06, uN), vd.z)));
+          c = mix(c, hz3, smoothstep(mix(90., 70., uN), mix(470., 350., uN), dist));
+          gl_FragColor = vec4(c, 1.);
+        }`
+    }));
+    m.position.y = SEA_Y; m.frustumCulled = false; scene.add(m);
+  }
+
+  /* ---------- lights ---------- */
+  const sun = new T.DirectionalLight(0xffffff, 1);
+  sun.position.set(26, 34, 10); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 5, far: 110 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .04;
+  scene.add(sun, sun.target); sun.target.position.set(0, 0, -3);
+  const hemi = new T.HemisphereLight(0xffffff, 0xffffff, 1); scene.add(hemi);
+  const lamps = [];
+  const lamp = (x, y, z, c, p, d = 16) => { const l = new T.PointLight(c, 0, d, 1.6); l.position.set(x, y, z); l.userData.p = p; lamps.push(l); scene.add(l); return l; };
+
+  /* ---------- materials ---------- */
+  const std = (color, roughness, metalness = 0, o = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, ...o });
+  const M = {
+    shell: std('#f6f4ef', .36), pale: std('#d5dbe6', .42, .1), hull: std('#38425a', .42, .55), dark: std('#1d2438', .38, .5),
+    orange: std('#ff5a1f', .42), sand: std('#f3c98b', .5), blue: std('#5b8fd9', .42), steel: std('#aeb8c9', .28, .8),
+    glass: std('#0d1730', .08, .5), tube: std('#dcebff', .06, 0, { transparent: true, opacity: .17, depthWrite: false }),
+    duck: std('#ffc93c', .4),
+    glow: new T.MeshBasicMaterial({ toneMapped: false }), warm: new T.MeshBasicMaterial({ toneMapped: false }), fail: new T.MeshBasicMaterial({ color: '#ff3d1f', toneMapped: false })
+  };
+  /* windows and screens that light up after dark */
+  const lit = [];
+  const litMat = (map, day = .25, night = 1.25) => { const m = std('#ffffff', .35, 0, { map, emissive: '#ffffff', emissiveMap: map }); lit.push([m, day, night]); return m; };
+
+  /* ---------- geometry helpers ---------- */
+  const mesh = (g, m, x = 0, y = 0, z = 0, shadow = true) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = shadow; return o; };
+  const group = (...c) => { const g = new T.Group(); c.forEach(o => o && g.add(o)); return g; };
+  function rrect(w, h, r) { const s = new T.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0); s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2); s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI); s.lineTo(x, y + r); s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5); return s; }
+  const boxes = {};
+  function rbox(w, h, d, r = .08, corner = r) {
+    const k = [w, h, d, r, corner].join(); if (boxes[k]) return boxes[k];
+    const g = new T.ExtrudeGeometry(rrect(w - 2 * r, h - 2 * r, Math.max(.001, corner - r * .4)), { depth: d - 2 * r, bevelEnabled: true, bevelSize: r, bevelThickness: r, bevelSegments: 3, curveSegments: 5 });
+    g.translate(0, 0, -(d - 2 * r) / 2); return boxes[k] = g;
+  }
+  const lathe = (pts, m, seg = 72) => mesh(new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), seg), m);
+  const cyl = (r1, r2, h, seg = 32) => new T.CylinderGeometry(r1, r2, h, seg);
+  const torus = (r, t, m, seg = 72) => mesh(new T.TorusGeometry(r, t, 10, seg), m);
+  function tex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+  const FONT = (px, w = 650) => `${w} ${px}px Archivo, system-ui, sans-serif`;
+  const wideText = c => { try { c.fontStretch = 'expanded'; } catch (e) {} };
+
+  const winG = rbox(.42, .16, .04, .012), winM = std('#22345f', .12, .4, { emissive: '#ffbe85', emissiveIntensity: 0 }), ribG = rbox(.05, .46, .03, .008);
+  const cWin = (() => { const x = new T.Color('#22345f'), y = new T.Color('#3a2a22'), o = new T.Color(); return n => o.copy(x).lerp(y, n); })();
+  const siloG = new T.LatheGeometry([[0, -.24], [.82, -.24], [.9, -.2], [.92, -.14], [.92, .18], [.88, .26], [.8, .28], [0, .28]].map(p => new T.Vector2(...p)), 48), siloBand = cyl(.84, .84, .12, 48);
+
+  /* soft round glow */
+  const glowTex = tex(128, 128, (c, w) => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.2, 'rgba(255,255,255,.45)'); g.addColorStop(.5, 'rgba(255,255,255,.12)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, w, w); });
+  const halos = [];
+  function halo(size, color, day, night) {
+    const s = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0, toneMapped: false }));
+    s.scale.setScalar(size); s.userData.o = [day, night]; halos.push(s); return s;
+  }
+
+  /* ---------- things you can click ---------- */
+  const live = [], parts = {};
+  function part(obj, name, act, key) {
+    const p = { obj, name, act, lift: 0, to: 0, y: obj.position.y }; obj.userData.part = p; live.push(p); if (key) parts[key] = p; return p;
+  }
+
+  /* ---------- platform: deck, stepped hull, keel, railing, running lights ---------- */
+  function platform(r, title, o = {}) {
+    const g = new T.Group(), px = r > 5 ? 2048 : 1024;
+    const deck = tex(px, px, (c, w) => {
+      const m = w / 2, k = m / r; c.fillStyle = '#e4e3df'; c.fillRect(0, 0, w, w); c.translate(m, m);
+      for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2; c.fillStyle = i % 3 ? '#ebeae6' : '#dcdcda'; c.beginPath(); c.arc(0, 0, m, a, a + Math.PI / 13); c.arc(0, 0, m * .8, a + Math.PI / 13, a, true); c.fill(); }
+      c.strokeStyle = 'rgba(40,52,80,.26)'; c.lineWidth = k * .025;
+      [.8, .985].forEach(f => { c.beginPath(); c.arc(0, 0, m * f, 0, 7); c.stroke(); });
+      for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2; c.beginPath(); c.moveTo(Math.cos(a) * m * .8, Math.sin(a) * m * .8); c.lineTo(Math.cos(a) * m, Math.sin(a) * m); c.stroke(); }
+      if (o.inner) { c.fillStyle = o.inner; c.beginPath(); c.arc(0, 0, m * .8, 0, 7); c.fill(); }
+      c.strokeStyle = '#ff5a1f'; c.lineWidth = k * .07; c.beginPath(); c.arc(0, 0, m * .765, -.35, .35); c.stroke(); c.beginPath(); c.arc(0, 0, m * .765, Math.PI - .35, Math.PI + .35); c.stroke();
+      /* name painted on the deck, like a landing pad */
+      wideText(c); c.font = FONT(k * (o.type || .5), 700); c.fillStyle = '#1d2742'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      const chars = [...title.toUpperCase()], sp = k * (o.type || .5) * .12, rad = m * .9, tw = chars.reduce((s, ch) => s + c.measureText(ch).width + sp, 0);
+      let a = Math.PI / 2 + tw / rad / 2 + (o.turn || 0);
+      chars.forEach(ch => { const cw = c.measureText(ch).width + sp; a -= cw / rad / 2; c.save(); c.rotate(a - Math.PI / 2); c.fillText(ch, 0, rad); c.restore(); a -= cw / rad / 2; });
+    });
+    const top = mesh(new T.CircleGeometry(r, 72), std('#ffffff', .5, .05, { map: deck })); top.rotation.x = -Math.PI / 2; top.castShadow = false; g.add(top);
+    const d = o.deep || r * .5;
+    g.add(lathe([[r, 0], [r + .1, -.03], [r + .16, -.1], [r + .16, -.42], [r + .1, -.5], [r - .18, -.52]], M.shell));
+    const strip = lathe([[r - .16, -.5], [r - .16, -.68]], M.glow); strip.castShadow = false; g.add(strip);
+    g.add(lathe([[r - .1, -.66], [r + .02, -.7], [r + .02, -.92], [r * .8, -.92 - d * .24]], M.pale));
+    g.add(lathe([[r * .8 + .02, -.9 - d * .24], [r * .74, -.95 - d * .34], [r * .42, -.95 - d * .72], [r * .4, -.95 - d * .8]], M.hull, 40));
+    g.add(lathe([[r * .4, -.95 - d * .78], [r * .4, -.95 - d * .92], [r * .16, -.95 - d * 1.12], [.02, -.95 - d * 1.14]], M.dark, 40));
+    const ring = torus(r * .41, .05, M.warm); ring.rotation.x = Math.PI / 2; ring.position.y = -.95 - d * .86; ring.castShadow = false; g.add(ring);
+    const rod = mesh(cyl(.035, .012, d * .9, 6), M.hull, 0, -.95 - d * 1.55, 0); g.add(rod);
+    const under = halo(r * 1.5, '#ff9a5c', .0, .5); under.position.y = -1.1 - d * 1.05; g.add(under);
+    /* railing */
+    const n = Math.round(r * 9), posts = new T.InstancedMesh(cyl(.022, .022, .42, 5), M.steel, n), mt = new T.Matrix4(); let c = 0;
+    const gaps = o.gaps || [];
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; if (gaps.some(q => Math.abs(Math.atan2(Math.sin(a - q), Math.cos(a - q))) < .75 / r)) continue; mt.makeTranslation(Math.cos(a) * (r - .06), .21, Math.sin(a) * (r - .06)); posts.setMatrixAt(c++, mt); }
+    posts.count = c; posts.castShadow = true; g.add(posts);
+    const cuts = gaps.map(q => (q + Math.PI * 4) % (Math.PI * 2)).sort((a, b) => a - b), w = .8 / r;
+    (cuts.length ? cuts.map((q, i) => [q + w, (i + 1 < cuts.length ? cuts[i + 1] : cuts[0] + Math.PI * 2) - w]) : [[0, Math.PI * 2]]).forEach(([a, b]) => {
+      if (b - a < .05) return; const t = mesh(new T.TorusGeometry(r - .06, .026, 6, Math.max(12, Math.round((b - a) * 14)), b - a), M.steel, 0, .42, 0); t.rotation.set(-Math.PI / 2, 0, -b); g.add(t);
+    });
+    return g;
+  }
+
+  /* ---------- layout ---------- */
+  const P = {
+    core: V(0, 0, 0), gate: V(-10.6, -1.8, 8.6), pipe: V(13.2, .4, 4.2), data: V(9.2, -1.0, -12.5),
+    bill: V(-10.6, 3.2, -10), soc: V(-.6, 6.0, -20), edu: V(18.6, 9.0, -19), com: V(-20.5, 9.6, -20)
+  };
+  const R0 = { core: 6.2, gate: 3.7, pipe: 4.3, data: 4.7, bill: 3, soc: 2.8, edu: 2.9, com: 2.3 };
+  const angle = (a, b) => Math.atan2(P[b].z - P[a].z, P[b].x - P[a].x);
+  const links = [['gate', 'core'], ['pipe', 'core'], ['core', 'data'], ['core', 'bill'], ['data', 'soc'], ['data', 'edu'], ['bill', 'com']];
+  const gapsOf = k => links.filter(l => l.includes(k)).map(l => angle(k, l[0] === k ? l[1] : l[0]));
+  const plat = {};
+  const names = { core: 'Services', gate: 'Gateway', pipe: 'Pipeline', data: 'Data & AI', bill: 'Billing & Inventory', soc: 'Social', edu: 'Credentials', com: 'Contact' };
+  for (const k in P) {
+    plat[k] = platform(R0[k], names[k], { gaps: gapsOf(k), type: k === 'core' ? .62 : k === 'bill' ? .33 : .42, turn: { gate: .35, pipe: -.35, data: -.6, bill: .36, edu: -.46, com: .45 }[k] || 0, inner: k === 'core' ? '#d3d9e4' : 0 });
+    plat[k].position.copy(P[k]); scene.add(plat[k]);
+  }
+
+  /* ---------- transit tubes between platforms ---------- */
+  const tubes = {};
+  const ribs = [], capsules = [];
+  links.forEach(([a, b]) => {
+    const d = P[b].clone().sub(P[a]).setY(0).normalize(), y = .62;
+    const s = P[a].clone().addScaledVector(d, R0[a] - .7).setY(P[a].y + y), e = P[b].clone().addScaledVector(d, -(R0[b] - .7)).setY(P[b].y + y), L = s.distanceTo(e);
+    const curve = new T.CubicBezierCurve3(s, s.clone().addScaledVector(d, L * .42), e.clone().addScaledVector(d, -L * .42), e);
+    scene.add(mesh(new T.TubeGeometry(curve, 40, .36, 14), M.tube, 0, 0, 0, false));
+    const low = new T.CatmullRomCurve3(curve.getPoints(24).map(p => p.setY(p.y - .33)));
+    scene.add(mesh(new T.TubeGeometry(low, 40, .1, 6), M.hull));
+    const n = Math.max(4, Math.round(L / 1.05)); for (let i = 0; i <= n; i++) ribs.push([curve.getPointAt(i / n), curve.getTangentAt(i / n), i === 0 || i === n]);
+    const lut = curve.getSpacedPoints(120); tubes[a + b] = lut;
+    for (let i = 0; i < Math.max(2, Math.round(L / 3)); i++) capsules.push({ lut, L, t: Math.random(), v: (i % 2 ? 1 : -1) * (1.5 + Math.random() * .8), w: Math.random() < .35 });
+  });
+  {
+    const rm = new T.InstancedMesh(new T.TorusGeometry(.4, .05, 8, 24), M.shell, ribs.length), q = new T.Quaternion(), m4 = new T.Matrix4();
+    ribs.forEach(([p, t, end], i) => { q.setFromUnitVectors(V(0, 0, 1), t); m4.compose(p, q, V(1, 1, 1).multiplyScalar(end ? 1.32 : 1)); rm.setMatrixAt(i, m4); }); rm.castShadow = true; scene.add(rm);
+  }
+  const capG = new T.CapsuleGeometry(.13, .34, 4, 10); capG.rotateX(Math.PI / 2);
+  const capA = capsules.filter(c => !c.w), capB = capsules.filter(c => c.w);
+  const capI = [[capA, M.glow], [capB, M.warm]].map(([l, m]) => { const im = new T.InstancedMesh(capG, m, Math.max(1, l.length)); im.frustumCulled = false; scene.add(im); return [l, im]; });
+  const _m = new T.Matrix4(), _q = new T.Quaternion(), _z = V(0, 0, 1), _one = V(1, 1, 1), _d = V(0, 0, 0), _p = V(0, 0, 0);
+  function onLut(lut, t, out) { const f = clamp(t, 0, 1) * (lut.length - 1), i = Math.min(lut.length - 2, Math.floor(f)); return out.lerpVectors(lut[i], lut[i + 1], f - i); }
+  function moveCapsules(dt) {
+    capI.forEach(([l, im]) => { l.forEach((c, i) => { c.t = (c.t + c.v * dt / c.L + 1) % 1; onLut(c.lut, c.t, _p); const k = Math.min(c.lut.length - 2, Math.floor(c.t * (c.lut.length - 1))); _d.subVectors(c.lut[k + 1], c.lut[k]).normalize(); _q.setFromUnitVectors(_z, _d); const s = Math.min(1, c.t * 9, (1 - c.t) * 9); _m.compose(_p, _q, _one.setScalar(Math.max(.001, s))); im.setMatrixAt(i, _m); }); im.instanceMatrix.needsUpdate = true; });
+  }
+
+  /* ---------- SERVICES: twelve seven-sided pods, one per language or framework ---------- */
+  const podNames = [['Java 17+', 'Java 17+', 2.5], ['Spring Boot', 'Spring\nBoot', 2.1], ['Python', 'Python', 1.75], ['React.js', 'React.js', 1.55], ['TypeScript', 'TypeScript', 1.3], ['Node.js', 'Node.js', 1.45], ['Spring Security', 'Spring\nSecurity', 1.0], ['Hibernate', 'Hibernate', .85], ['JavaScript', 'JavaScript', 1.15], ['REST', 'REST', .8], ['GraphQL', 'GraphQL', 1.05], ['WebSockets', 'WebSockets', .72]];
+  const pods = [];
+  {
+    const hept = r => { const s = new T.Shape(); for (let i = 0; i <= 7; i++) { const a = i / 7 * Math.PI * 2 + Math.PI / 2; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } return s; };
+    const prism = (r, h, b) => { const g = new T.ExtrudeGeometry(hept(r - b), { depth: h - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelSegments: 3 }); g.rotateX(-Math.PI / 2); g.translate(0, b, 0); return g; };
+    const a = 2.42, spots = [];
+    for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) spots.push([(i + j / 2) * a - 0, j * a * .866 - a * .2887]);
+    spots.sort((p, q) => Math.hypot(...p) - Math.hypot(...q) || p[1] - q[1]);
+    const base = prism(1.05, .2, .05), band = prism(.93, .1, .01), cap = prism(.97, .16, .05), face = new T.CircleGeometry(.8, 7, Math.PI / 2);
+    podNames.forEach(([name, label, h], i) => {
+      const [x, z] = spots[i], g = new T.Group(); g.position.set(x, 0, z);
+      const bandM = mesh(band, M.glow, 0, .18, 0, false), band2 = mesh(band, M.glow, 0, .22 + h, 0, false);
+      const body = mesh(prism(.95, h, .06), M.shell, 0, .24, 0), lid = mesh(cap, i % 4 === 1 ? M.orange : M.shell, 0, .28 + h, 0);
+      const t = tex(256, 256, c => { c.fillStyle = i % 4 === 1 ? '#ff5a1f' : '#f6f4ef'; c.fillRect(0, 0, 256, 256); wideText(c); c.fillStyle = i % 4 === 1 ? '#210c04' : '#15203f'; c.textAlign = 'center'; c.textBaseline = 'middle'; const ls = label.split('\n'); let s = 64; c.font = FONT(s, 700); const mw = Math.max(...ls.map(l => c.measureText(l).width)); s = Math.min(64, s * 196 / mw); c.font = FONT(s, 700); ls.forEach((l, k) => c.fillText(l, 128, 132 + (k - (ls.length - 1) / 2) * s * 1.02)); });
+      const f = mesh(face, std('#ffffff', .4, 0, { map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0 }), 0, .46 + h, 0, false); f.receiveShadow = true; f.rotation.x = -Math.PI / 2; lit.push([f.material, 0, .28]);
+      /* window slots */
+      const rows = Math.floor(h / .42), spotsW = [], dm = new T.Object3D();
+      for (let s = 0; s < 7; s++) for (let r = 0; r < rows; r++) if ((s * 3 + r * 5 + i) % 4) spotsW.push([(s + .5) / 7 * Math.PI * 2 + Math.PI / 2, .55 + r * .42]);
+      const win = new T.InstancedMesh(winG, winM, spotsW.length);
+      spotsW.forEach(([an, y], k) => { dm.position.set(Math.cos(an) * .862, y, -Math.sin(an) * .862); dm.rotation.y = an + Math.PI / 2; dm.updateMatrix(); win.setMatrixAt(k, dm.matrix); });
+      const body3 = group(bandM, body, band2, lid, f, win); g.add(mesh(base, M.hull), body3);
+      plat.core.add(g);
+      const pod = { name, g, up: body3, bands: [bandM, band2], h, down: false, top: V(x, .7 + h, z) };
+      pods.push(pod); part(g, name, () => killPod(pod), name);
+    });
+  }
+  function killPod(p) {
+    if (p.down) { say(`${p.name} is already restarting.`); return; }
+    p.down = true; const n = () => pods.filter(q => !q.down).length;
+    p.bands.forEach(b => b.material = M.fail);
+    say(`${p.name} is down. ${n()} of 12 pods ready, scheduling a replacement.`, 6000);
+    (async () => {
+      await tween(.5, t => { p.up.rotation.z = Math.sin(t * 26) * .05 * (1 - t); }, ease.lin);
+      await tween(.45, t => { p.up.position.y = -t * (p.h + .9); }, ease.in);
+      p.up.visible = false; await wait(RM ? .4 : .7);
+      p.bands.forEach(b => b.material = M.warm); p.up.visible = true;
+      await tween(.95, t => { p.up.position.y = 7 * (1 - t); p.up.rotation.y = (1 - t) * 2.4; }, ease.out);
+      ringAt(p.g.getWorldPosition(V(0, 0, 0)).add(V(0, .1, 0)), 2.1);
+      p.bands.forEach(b => b.material = M.glow); p.down = false;
+      say(`${p.name} is back. ${n()} of 12 pods ready.`); need();
+    })();
+  }
+
+  /* expanding ring used for landings, pings and pulses */
+  const rings = Array.from({ length: 10 }, () => { const m = new T.Mesh(new T.RingGeometry(.93, 1, 64), new T.MeshBasicMaterial({ color: '#ff8a4c', transparent: true, depthWrite: false, side: T.DoubleSide, toneMapped: false })); m.visible = false; scene.add(m); return m; });
+  let ringI = 0;
+  function ringAt(pos, size, dir, dur = .9, color = '#ff7a35') {
+    if (RM) return; const m = rings[ringI++ % rings.length]; m.position.copy(pos); m.quaternion.setFromUnitVectors(_z, dir || V(0, 1, 0)); m.material.color.set(color); m.visible = true;
+    tween(dur, t => { m.scale.setScalar(.2 + size * t); m.material.opacity = (1 - t) * .9; if (dir) m.position.copy(pos).addScaledVector(dir, t * size * .8); }, ease.out).then(() => { m.visible = false; });
+  }
+
+  /* ---------- GATEWAY: three rings, a hex shield and shipping containers ---------- */
+  const gate = new T.Group(); gate.rotation.y = -angle('gate', 'core'); plat.gate.add(gate);
+  const spin = [];
+  [-1.7, -.35, 1.0].forEach((x, i) => {
+    const g = new T.Group(); g.position.set(x, 2.15, 0); g.rotation.y = Math.PI / 2;
+    const seg = 10; for (let s = 0; s < seg; s++) { const a = mesh(new T.TorusGeometry(1.75, .2, 12, 10, Math.PI * 2 / seg * .82), s % 5 === i ? M.orange : M.shell); a.rotation.z = s / seg * Math.PI * 2; g.add(a); }
+    const core = torus(1.75, .13, M.dark); g.add(core); const inner = torus(1.5, .045, M.glow); inner.castShadow = false; g.add(inner);
+    const foot = mesh(rbox(.5, .7, 1.5, .08), M.hull, x, .32, 0); gate.add(foot, g); spin.push([g, (i % 2 ? -1 : 1) * .35]);
+  });
+  part(gate, 'Load balancer', () => { say('Load balancer: traffic is spread across every healthy pod.'); [0, .18, .36].forEach((d, i) => wait(d).then(() => ringAt(gate.localToWorld(V(-1.7 + i * 1.35, 2.15, 0)), 2.6, V(1, 0, 0).applyQuaternion(gate.getWorldQuaternion(new T.Quaternion())), .8))); boost.gate = 6; }, 'gate');
+  const shield = new T.Group(); {
+    const hx = new T.Shape(); for (let i = 0; i <= 6; i++) { const a = i / 6 * Math.PI * 2; hx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * .34, Math.sin(a) * .34); }
+    const hg = new T.ExtrudeGeometry(hx, { depth: .06, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, bevelSegments: 2 }), a = .7;
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const y = (j + i / 2) * a, x = i * a * .866; if (Math.hypot(x, y) > 1.3) continue; const m = mesh(hg, (i + j) % 3 ? M.blue : M.shell, x, y, 0); shield.add(m); }
+    shield.position.set(-.2, 1.75, -2.55); shield.rotation.y = -.15; const st = mesh(rbox(.16, .7, .16, .03), M.hull, 0, -1.45, .03); shield.add(st); gate.add(shield);
+  }
+  part(shield, 'Firewall', () => { say('Firewall: nothing gets past these without a rule that says so.'); shield.children.forEach((m, i) => wait(i * .03).then(() => tween(.5, t => { m.position.z = Math.sin(t * Math.PI) * .5; }))); }, 'shield');
+  const cont = new T.Group(); {
+    const cg = rbox(1.35, .55, .58, .035), cols = [M.orange, M.blue, M.shell, M.sand, M.hull, M.orange];
+    [[0, 0], [1.45, 0], [0, 1], [1.45, 1], [.7, 2], [2.9, 0]].forEach(([x, l], i) => { const b = group(mesh(cg, cols[i])); const rb = new T.InstancedMesh(ribG, cols[i], 9), rm4 = new T.Matrix4(); for (let k = 0; k < 9; k++) rb.setMatrixAt(k, rm4.makeTranslation((k - 4) * .14, 0, .295)); b.add(rb); b.position.set(x, .3 + l * .57, 0); cont.add(b); });
+    cont.scale.setScalar(.82); cont.position.set(-1.5, 0, 2.5); cont.rotation.y = .1; gate.add(cont);
+  }
+  part(cont, 'Docker containers', () => { say('Containers: same box, whether it runs on my laptop or on EKS.'); cont.children.forEach((b, i) => { const y = b.userData.y ??= b.position.y; wait(i * .06).then(() => tween(.7, t => { b.position.y = y + Math.sin(t * Math.PI) * (.35 + i * .12); b.rotation.y = ease.io(t) * Math.PI * (i % 2 ? 1 : -1) * 2; }, ease.lin)); }); }, 'containers');
+  lamp(P.gate.x, P.gate.y + 3.2, P.gate.z + 1, '#ffb27a', 34);
+
+  /* ---------- PIPELINE: conveyor, three arches, watch mast ---------- */
+  const pipe = new T.Group(); pipe.rotation.y = -angle('pipe', 'core'); plat.pipe.add(pipe);
+  const crates = [], boost = { gate: 0, belt: 0 };
+  {
+    const L = 6.6; pipe.add(mesh(rbox(L, .34, 1.1, .08), M.hull, 0, .34, 0), mesh(rbox(L - .1, .06, .86, .02), M.dark, 0, .53, 0));
+    for (let i = 0; i < 5; i++) pipe.add(mesh(rbox(.2, .3, 1.24, .04), M.shell, -2.8 + i * 1.4, .17, 0));
+    ['Build', 'Test', 'Deploy'].forEach((n, i) => {
+      const g = new T.Group(); g.position.x = -1.9 + i * 1.9;
+      const s = new T.Shape(); s.moveTo(-.95, 0); s.lineTo(-.95, 1.35); s.absarc(-.55, 1.35, .4, Math.PI, Math.PI / 2, true); s.lineTo(.55, 1.75); s.absarc(.55, 1.35, .4, Math.PI / 2, 0, true); s.lineTo(.95, 0); s.lineTo(.68, 0); s.lineTo(.68, 1.28); s.absarc(.48, 1.28, .2, 0, Math.PI / 2, false); s.lineTo(-.48, 1.48); s.absarc(-.48, 1.28, .2, Math.PI / 2, Math.PI, false); s.lineTo(-.68, 0);
+      const a = mesh(new T.ExtrudeGeometry(s, { depth: .62, bevelEnabled: true, bevelSize: .04, bevelThickness: .04, bevelSegments: 2, curveSegments: 6 }), i === 2 ? M.orange : M.shell); a.rotation.y = Math.PI / 2; a.position.x = -.31; g.add(a);
+      const t = tex(512, 160, (c, w, h) => { c.fillStyle = '#101a35'; c.fillRect(0, 0, w, h); wideText(c); c.fillStyle = '#ffd9bf'; c.font = FONT(100, 700); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n, w / 2, h / 2 + 6); });
+      [1, -1].forEach(d => { const p = mesh(new T.PlaneGeometry(1.3, .41), litMat(t, .5, 1), 0, 2.1, d * .1, false); if (d < 0) p.rotation.y = Math.PI; g.add(p); });
+      g.add(mesh(rbox(1.42, .52, .16, .04), M.dark, 0, 2.1, 0));
+      const lampM = mesh(new T.SphereGeometry(.09, 12, 8), M.glow, .85, 1.62, .0, false); g.add(lampM);
+      pipe.add(g);
+      const lines = ['Build: Maven, driven by Jenkins and GitHub Actions.', 'Test: JUnit, TestNG and Playwright. Red means nobody ships.', 'Deploy: Argo CD syncs it to the cluster.'];
+      part(g, n, () => { say(lines[i]); boost.belt = 5; tween(.6, t => { g.scale.y = 1 + Math.sin(t * Math.PI) * .12; }); }, n.toLowerCase());
+    });
+    const cg = rbox(.56, .52, .56, .05), band = rbox(.58, .1, .58, .02);
+    for (let i = 0; i < 6; i++) { const c = group(mesh(cg, M.pale), mesh(band, M.warm, 0, .08, 0, false)); c.userData.t = i / 6; crates.push(c); pipe.add(c); }
+  }
+  const mast = new T.Group(); mast.position.set(.2, 0, 2.5); mast.rotation.y = Math.PI; pipe.add(mast);
+  let radar;
+  {
+    mast.add(mesh(cyl(.42, .6, .35, 20), M.hull, 0, .17, 0), mesh(cyl(.09, .16, 5.6, 12), M.shell, 0, 3, 0), mesh(cyl(.2, .2, .22, 16), M.orange, 0, 4.2, 0));
+    radar = group(mesh(rbox(1.7, .5, .1, .04), M.shell, 0, 0, .16), mesh(cyl(.13, .13, .4, 12), M.hull)); radar.position.y = 5.85; mast.add(radar);
+    const tip = mesh(new T.SphereGeometry(.11, 12, 8), M.warm, 0, 6.25, 0, false), h = halo(2.6, '#ff8a4c', .35, .95); h.position.y = 6.25; mast.add(tip, h);
+    ['Splunk', 'Dynatrace', 'Prometheus'].forEach((n, i) => {
+      const t = tex(512, 300, (c, w, hh) => {
+        c.fillStyle = '#0e1836'; c.fillRect(0, 0, w, hh); wideText(c); c.fillStyle = '#eef3ff'; c.font = FONT(46, 650); c.fillText(n, 28, 62);
+        c.strokeStyle = 'rgba(160,190,255,.22)'; c.lineWidth = 2; for (let y = 110; y < 280; y += 42) { c.beginPath(); c.moveTo(28, y); c.lineTo(w - 28, y); c.stroke(); }
+        if (i === 0) for (let k = 0; k < 19; k++) { c.fillStyle = k === 12 ? '#ff6a2e' : '#8fc4ff'; const b = 30 + Math.abs(Math.sin(k * 1.9) * 60 + Math.sin(k * .7) * 50); c.fillRect(30 + k * 24, 278 - b, 15, b); }
+        else { c.lineWidth = 7; c.lineJoin = 'round'; c.strokeStyle = i === 1 ? '#8fc4ff' : '#ff8a4c'; c.beginPath(); for (let k = 0; k <= 40; k++) { const y = 200 - Math.sin(k * .42 + i) * 26 - Math.sin(k * 1.27) * 13 - (k > 24 && k < 29 ? 55 : 0); c[k ? 'lineTo' : 'moveTo'](28 + k * 11.4, y); } c.stroke(); }
+      });
+      const g = new T.Group(), a = -.62 + i * .62; const b = mesh(rbox(1.5, .92, .1, .04), M.dark), f = mesh(new T.PlaneGeometry(1.38, .81), litMat(t, .55, 1.05), 0, 0, .056, false); g.add(b, f);
+      const arm = mesh(cyl(.03, .03, .5, 6), M.steel, 0, 0, -.28); arm.rotation.x = Math.PI / 2; g.add(arm);
+      g.position.set(Math.sin(a) * 1.0, 3.1 - Math.abs(i - 1) * .0, .35 + Math.cos(a) * .35); g.position.x = (i - 1) * 1.52; g.position.y = 3.1; g.position.z = .5 + Math.abs(i - 1) * .26; g.rotation.y = -(i - 1) * .42; mast.add(g);
+      const L = ['Splunk: search the logs, find the one line that matters.', 'Dynatrace: follow a slow request to the service that caused it.', 'Prometheus: metrics in, alerts out.'];
+      part(g, n, () => { say(L[i]); tween(.7, t => { g.scale.setScalar(1 + Math.sin(t * Math.PI) * .16); }); }, n);
+    });
+    part(radar, 'Radar', () => { say('All quiet. Nothing on the radar.'); ringAt(mast.localToWorld(V(0, 5.9, 0)), 9, null, 1.6); });
+  }
+  lamp(P.pipe.x - .5, P.pipe.y + 3, P.pipe.z + 1.6, '#ffc08f', 30);
+
+  /* ---------- DATA & AI: four silos and a vector index ---------- */
+  const silos = {};
+  const dat = new T.Group(); dat.rotation.y = .6; plat.data.add(dat);
+  [['PostgreSQL', -2.55, .9, 5], ['MySQL', -.75, 2.35, 4], ['Oracle', -2.75, -1.35, 3], ['MongoDB', 1.35, 2.5, 3]].forEach(([n, x, z, k], i) => {
+    const g = new T.Group(); g.position.set(x, 0, z); const discs = [];
+    g.add(mesh(cyl(.98, 1.05, .16, 40), M.hull, 0, .08, 0));
+    const dg = siloG;
+    for (let j = 0; j < k; j++) { const d = group(mesh(dg, j === k - 1 && i % 2 === 0 ? M.orange : M.shell, 0, .29, 0), mesh(siloBand, M.glow, 0, .02, 0, false)); d.position.y = .2 + j * .62; discs.push(d); g.add(d); }
+    const lt = tex(256, 256, c => { const o = i % 2 === 0; c.fillStyle = o ? '#ff5a1f' : '#f6f4ef'; c.fillRect(0, 0, 256, 256); wideText(c); c.fillStyle = o ? '#210c04' : '#15203f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = FONT(60, 700); const s = Math.min(60, 60 * 214 / c.measureText(n).width); c.font = FONT(s, 700); c.fillText(n, 128, 130); });
+    const f = mesh(new T.CircleGeometry(.74, 40), std('#ffffff', .4, 0, { map: lt, emissive: '#ffffff', emissiveMap: lt, emissiveIntensity: 0 }), 0, .582, 0, false); f.receiveShadow = true; f.rotation.x = -Math.PI / 2; lit.push([f.material, 0, .28]); discs[k - 1].add(f);
+    dat.add(g); silos[n] = { g, discs, top: k * .62 + .3 };
+    const lines = { PostgreSQL: 'PostgreSQL: relational, and the backbone of the billing app.', MySQL: 'MySQL: relational, used in freelance builds.', Oracle: 'Oracle: relational, enterprise-sized.', MongoDB: 'MongoDB: documents, behind the social platforms.' };
+    part(g, n, () => { say(lines[n]); openSilo(n); }, n);
+  });
+  function openSilo(n, amp = .42) { const s = silos[n]; return tween(1.1, t => { const o = Math.sin(t * Math.PI); s.discs.forEach((d, j) => { d.position.y = .2 + j * (.62 + amp * o); d.rotation.y = ease.io(t) * Math.PI * (j % 2 ? 1 : -1); }); }, ease.lin); }
+  const vec = new T.Group(); vec.position.set(1.55, 0, -1.35); dat.add(vec);
+  const cloud = new T.Group(); cloud.position.y = 2.75; let hits, vecPts, vecPM;
+  {
+    vec.add(mesh(cyl(1.0, 1.3, .3, 40), M.hull, 0, .15, 0), mesh(cyl(.62, .8, .34, 40), M.shell, 0, .45, 0)); const e = torus(.62, .05, M.glow); e.rotation.x = Math.PI / 2; e.position.y = .64; vec.add(e);
+    const o1 = torus(1.86, .055, M.shell), o2 = torus(1.98, .04, M.orange); o1.rotation.x = 1.25; o2.rotation.set(1.9, .4, 0); const orb = group(o1, o2); orb.position.y = 2.75; vec.add(orb); vec.userData.orb = orb;
+    const N = 520, ctr = Array.from({ length: 7 }, () => V(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize().multiplyScalar(.95));
+    const gs = () => (Math.random() + Math.random() + Math.random() - 1.5) * .62; vecPts = [];
+    const pos = [], col = [], pal = ['#ffffff', '#ff7a35', '#8fc4ff', '#ffffff', '#ffc36b', '#8fc4ff', '#ff7a35'].map(c => new T.Color(c));
+    while (vecPts.length < N) { const k = Math.floor(Math.random() * 7), p = ctr[k].clone().add(V(gs(), gs(), gs())); if (p.length() > 1.55) continue; vecPts.push(p); pos.push(p.x, p.y, p.z); col.push(pal[k].r, pal[k].g, pal[k].b); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+    vecPM = new T.PointsMaterial({ size: .19, vertexColors: true, map: tex(64, 64, c => { c.fillStyle = '#fff'; c.beginPath(); c.arc(32, 32, 28, 0, 7); c.fill(); }), alphaTest: .5, toneMapped: false }); cloud.add(new T.Points(g, vecPM));
+    const ball = mesh(new T.SphereGeometry(1.68, 32, 20), std('#0c1735', .12, .1, { transparent: true, opacity: .8, depthWrite: false }), 0, 0, 0, false); ball.renderOrder = -1; cloud.add(ball);
+    hits = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: '#ffb27a', transparent: true, opacity: 0, toneMapped: false })); cloud.add(hits); vec.add(cloud);
+    const h = halo(6.5, '#6fa8ff', 0, .42); h.position.y = 2.75; vec.add(h);
+  }
+  const star = mesh(new T.SphereGeometry(.11, 14, 10), M.warm, 0, 0, 0, false); star.visible = false; cloud.add(star);
+  let searching = false;
+  part(vec, 'Vector index', () => { say('Vector search: one query, its twelve nearest neighbours.'); vecSearch(); }, 'vector');
+  function vecSearch() {
+    if (searching) return; searching = true;
+    const q = vecPts[Math.floor(Math.random() * vecPts.length)], near = vecPts.map(p => [p.distanceTo(q), p]).sort((a, b) => a[0] - b[0]).slice(1, 13), arr = new Float32Array(near.length * 6);
+    hits.geometry.dispose(); hits.geometry = new T.BufferGeometry(); const at3 = new T.BufferAttribute(arr, 3); hits.geometry.setAttribute('position', at3); hits.frustumCulled = false; star.position.copy(q); star.visible = true;
+    tween(.9, t => { hits.material.opacity = 1; near.forEach(([, p], i) => { q.toArray(arr, i * 6); q.clone().lerp(p, t).toArray(arr, i * 6 + 3); }); at3.needsUpdate = true; star.scale.setScalar(1 + t * .8); }, ease.out).then(() => wait(1.6)).then(() => tween(.5, t => { hits.material.opacity = 1 - t; star.scale.setScalar(1.8 * (1 - t) + .001); })).then(() => { star.visible = false; searching = false; need(); });
+  }
+  lamp(P.data.x, P.data.y + 4, P.data.z + 2, '#9cc2ff', 34);
+
+  /* ---------- BILLING & INVENTORY: a phone, a stock shelf, a card ---------- */
+  const bill = new T.Group(); bill.rotation.y = -.22; plat.bill.add(bill);
+  {
+    const s = tex(560, 1120, (c, w, h) => {
+      c.fillStyle = '#f7f8fc'; c.fillRect(0, 0, w, h); c.fillStyle = '#15203f'; c.fillRect(0, 0, w, 330); wideText(c);
+      c.fillStyle = '#fff'; c.font = FONT(50, 680); c.fillText('Inventory', 44, 130); c.fillStyle = '#8fa4d6'; c.fillRect(44, 160, 210, 14);
+      [150, 210, 120, 255, 190, 230].forEach((b, i) => { c.fillStyle = i === 3 ? '#ff5a1f' : '#5b8fd9'; c.fillRect(300 + i * 38, 300 - b * .8, 24, b * .8); });
+      const cs = ['#ff5a1f', '#5b8fd9', '#f3c98b', '#5b8fd9', '#ff5a1f'];
+      for (let i = 0; i < 5; i++) { const y = 370 + i * 112; c.fillStyle = '#fff'; rr(c, 32, y, w - 64, 96, 20); c.fill(); c.fillStyle = cs[i]; rr(c, 52, y + 18, 60, 60, 14); c.fill(); c.fillStyle = '#c9d1e4'; rr(c, 136, y + 26, 150 + (i * 47) % 90, 16, 8); c.fill(); c.fillStyle = '#e2e7f2'; rr(c, 136, y + 56, 100 + (i * 31) % 70, 14, 7); c.fill(); c.fillStyle = '#15203f'; rr(c, w - 126, y + 36, 62, 24, 12); c.fill(); }
+      c.fillStyle = '#ff5a1f'; rr(c, 32, 964, w - 64, 110, 55); c.fill(); c.fillStyle = '#210c04'; c.font = FONT(48, 700); c.textAlign = 'center'; c.fillText('Send invoice', w / 2, 1036);
+    });
+    const ph = new T.Group(); ph.add(mesh(rbox(2.1, 4.1, .24, .07, .3), M.dark), mesh(new T.PlaneGeometry(1.9, 3.8), litMat(s, .5, .95), 0, 0, .126, false)); ph.position.set(-.35, 2.5, -.5); ph.rotation.x = -.1;
+    const stand = mesh(rbox(1.3, .5, 1, .08), M.hull, -.35, .25, -.55); bill.add(stand, ph);
+    const inv = group(mesh(rbox(1.0, 1.3, .03, .012, .08), M.shell)); for (let i = 0; i < 4; i++) inv.add(mesh(rbox(.66 - (i % 2) * .2, .07, .02, .005), i === 3 ? M.orange : M.pale, -.06 - (i % 2) * .1, .36 - i * .24, .022, false)); inv.position.set(-.35, 2.5, -.2); inv.visible = false; bill.add(inv);
+    let busy = false;
+    part(ph, 'Billing app', () => { say('Invoice sent.'); if (busy) return; busy = true; inv.visible = true; tween(1.8, t => { inv.position.set(-.35 + t * .6, 2.2 + t * 4.2, .1 + Math.sin(t * Math.PI) * 1.8); inv.rotation.set(-.4 * t, t * 6.3, 0); inv.scale.setScalar(Math.max(.001, Math.min(1, t * 5, (1 - t) * 5))); }, ease.lin).then(() => { inv.visible = false; busy = false; }); });
+    const shelf = new T.Group(); [0, 1, 2].forEach(l => shelf.add(mesh(rbox(1.7, .08, .7, .02), M.steel, 0, .3 + l * .85, 0))); [-.8, .8].forEach(x => shelf.add(mesh(rbox(.08, 2.5, .7, .02), M.hull, x, 1.25, 0)));
+    const bx = []; [[-.48, 0], [.1, 0], [.55, 0], [-.4, 1], [.35, 1], [-.1, 2], [.48, 2]].forEach(([x, l], i) => { const b = mesh(rbox(.44, .4 + (i % 3) * .08, .46, .035), [M.orange, M.sand, M.blue, M.shell, M.orange, M.sand, M.blue][i], x, .56 + (i % 3) * .04 + l * .85, 0); bx.push(b); shelf.add(b); });
+    shelf.position.set(1.62, 0, -.1); shelf.rotation.y = -.32; bill.add(shelf);
+    part(shelf, 'Stock', () => { say('Stock count updated.'); bx.forEach((b, i) => { const y = b.userData.y ??= b.position.y; wait(i * .07).then(() => tween(.45, t => { b.position.y = y + Math.sin(t * Math.PI) * .22; })); }); });
+    const card = group(mesh(rbox(1.25, .78, .05, .02, .09), M.blue), mesh(rbox(.2, .16, .02, .005), M.sand, -.36, .05, .03, false), mesh(rbox(1.24, .13, .02, .003), M.dark, 0, .24, .02, false)); card.position.set(-1.75, 1.35, .75); card.rotation.set(-.2, .45, .16); bill.add(card); bill.userData.card = card;
+    part(card, 'Card payment', () => { say('Paid, through Stripe.'); tween(1, t => { card.rotation.y = .45 + ease.io(t) * Math.PI * 2; }, ease.lin); });
+  }
+  lamp(P.bill.x + 1.5, P.bill.y + 3.4, P.bill.z + 2.4, '#ffc08f', 22);
+
+  /* ---------- SOCIAL: people, messages, live links ---------- */
+  const soc = new T.Group(); plat.soc.add(soc);
+  const folk = []; let wires; const hubY = 2.7;
+  {
+    soc.add(mesh(cyl(.5, .8, .4, 32), M.hull, 0, .2, 0), mesh(cyl(.1, .14, 1.6, 12), M.shell, 0, 1.1, 0));
+    const hub = group(mesh(new T.IcosahedronGeometry(.62, 0), M.orange)); hub.position.y = hubY; soc.add(hub); soc.userData.hub = hub;
+    part(hub, 'WebSocket hub', () => { say('Broadcast sent. Everyone gets it at once.'); ringAt(hub.getWorldPosition(V(0, 0, 0)), 4, null, 1.1); folk.forEach((f, i) => { f.kick = 1; }); });
+    const cols = [M.shell, M.blue, M.sand, M.shell, M.orange, M.blue, M.shell, M.sand];
+    for (let i = 0; i < 8; i++) {
+      const g = new T.Group(), bub = i % 3 === 1;
+      if (bub) { const s = rrect(1.05, .66, .2); g.add(mesh(new T.ExtrudeGeometry(s, { depth: .14, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 }), M.shell, 0, 0, -.07)); const tl = mesh(new T.ConeGeometry(.15, .3, 3), M.shell, -.25, -.42, 0); tl.rotation.z = Math.PI; g.add(tl); [-.26, 0, .26].forEach(x => g.add(mesh(new T.SphereGeometry(.07, 10, 8), M.hull, x, 0, .11, false))); }
+      else { const d = mesh(cyl(.46, .46, .12, 32), cols[i]); d.rotation.x = Math.PI / 2; const hd = mesh(new T.SphereGeometry(.15, 16, 12), M.dark, 0, .1, .09); hd.scale.z = .5; const sh = mesh(new T.SphereGeometry(.26, 18, 10, 0, 7, 0, 1.4), M.dark, 0, -.3, .06); sh.scale.set(1, .9, .4); g.add(d, hd, sh); }
+      const f = { g, a: i / 8 * Math.PI * 2, r: 2.0 + (i % 2) * .75, y: hubY + Math.sin(i * 2.4) * 1.0, kick: 0, v: V(0, 0, 0) }; folk.push(f); soc.add(g);
+      part(g, bub ? 'Message' : 'Member', () => { say(bub ? 'New message, delivered over WebSockets.' : 'Signed in. Access depends on the role.'); f.kick = 1; });
+    }
+    const wg = new T.BufferGeometry(); wg.setAttribute('position', new T.BufferAttribute(new Float32Array(folk.length * 12), 3)); wires = new T.LineSegments(wg, new T.LineBasicMaterial({ color: '#8fc4ff', transparent: true, opacity: .8, toneMapped: false })); wires.frustumCulled = false; soc.add(wires);
+  }
+  lamp(P.soc.x, P.soc.y + 5, P.soc.z + 3.4, '#ffd2b0', 24);
+
+  /* ---------- CREDENTIALS: five plates ---------- */
+  const edu = new T.Group(); edu.rotation.y = .42; plat.edu.add(edu);
+  edu.add(mesh(rbox(4.5, 1.98, .95, .08), M.hull, 0, .99, -.85), mesh(rbox(4.52, .07, .97, .02), M.glow, 0, 1.8, -.85, false));
+  [['B.Tech', 'AI & Machine\nLearning', 'UEM Kolkata, 2020 to 2024', 0, 2.05, 'o'], ['AWS', 'Certified Cloud\nPractitioner', 'Valid to November 2028', 1, 2.05, 'n'], ['freeCodeCamp', 'Responsive\nWeb Design', '', 2, 1.75, 'w'], ['freeCodeCamp', 'JS Algorithms &\nData Structures', '', 3, 1.75, 'w'], ['freeCodeCamp', 'Front End\nDevelopment\nLibraries', '', 4, 1.75, 'w']].forEach(([a, b, c0, i, h, k]) => {
+    const w = i < 2 ? 1.75 : 1.3, col = { o: ['#ff5a1f', '#210c04', M.orange], n: ['#15203f', '#ffffff', M.dark], w: ['#f6f4ef', '#15203f', M.shell] }[k];
+    const t = tex(512, Math.round(512 * h / w), (c, W, H) => { c.fillStyle = col[0]; c.fillRect(0, 0, W, H); c.fillStyle = col[1]; wideText(c); let s = i < 2 ? 104 : 58; c.font = FONT(s, 700); s = Math.min(s, s * 420 / c.measureText(a).width); c.font = FONT(s, 700); c.fillText(a, 42, 60 + s * .8); b.split('\n').forEach((l, n) => { let z = 54; c.font = FONT(z, 600); z = Math.min(z, z * 430 / c.measureText(l).width); c.font = FONT(z, 600); c.fillText(l, 42, H - (c0 ? 128 : 66) - (b.split('\n').length - 1 - n) * 62); }); if (c0) { c.font = FONT(33, 500); c.globalAlpha = .82; c.fillText(c0, 42, H - 52, 430); } });
+    const g = new T.Group(); g.add(mesh(rbox(w, h, .2, .05, .12), col[2], 0, h / 2 + .28, 0)); const f = mesh(new T.PlaneGeometry(w - .12, h - .12), std('#ffffff', .4, 0, { map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0 }), 0, h / 2 + .28, .104, false); f.receiveShadow = true; lit.push([f.material, 0, .4]); g.add(f, mesh(rbox(w * .7, .3, .5, .05), M.hull, 0, .15, 0));
+    const pos = [[-.98, .95, .08, 0], [.98, .95, -.08, 0], [-1.5, -.75, .14, 1.98], [0, -.9, 0, 1.98], [1.5, -.75, -.14, 1.98]][i]; g.position.set(pos[0], pos[3], pos[1]); g.rotation.y = pos[2]; edu.add(g);
+    part(g, i < 2 ? a + (i ? ' Cloud Practitioner' : ', AI & Machine Learning') : b.replace(/\n/g, ' '), () => { say(['B.Tech in AI & Machine Learning, University of Engineering and Management, Kolkata.', 'AWS Certified Cloud Practitioner.', 'freeCodeCamp: Responsive Web Design.', 'freeCodeCamp: JavaScript Algorithms and Data Structures.', 'freeCodeCamp: Front End Development Libraries.'][i]); tween(1.1, t => { g.rotation.y = pos[2] + ease.io(t) * Math.PI * 2; }, ease.lin); });
+  });
+  lamp(P.edu.x - .5, P.edu.y + 4, P.edu.z + 4, '#ffd2b0', 30);
+
+  /* ---------- CONTACT: a dish that pings ---------- */
+  const com = new T.Group(); plat.com.add(com); const dish = new T.Group();
+  {
+    com.add(mesh(cyl(.8, 1.05, .5, 32), M.hull, 0, .25, 0), mesh(cyl(.3, .42, 1.3, 20), M.shell, 0, 1.1, 0)); const pr = []; for (let i = 0; i <= 14; i++) { const r = i / 14 * 1.85; pr.push([r, r * r * .24]); }
+    const inn = lathe(pr, std('#f6f4ef', .35, 0, { side: T.DoubleSide }), 56); const rim = torus(1.85, .06, M.orange); rim.rotation.x = Math.PI / 2; rim.position.y = 1.85 * 1.85 * .24; dish.add(inn, rim);
+    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2, s = V(Math.cos(a) * 1.7, .72, Math.sin(a) * 1.7), e = V(0, 1.75, 0), d = e.clone().sub(s), m = mesh(cyl(.03, .03, d.length(), 6), M.steel); m.position.copy(s).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); dish.add(m); }
+    dish.add(mesh(cyl(.12, .16, .35, 12), M.orange, 0, 1.8, 0)); const h = halo(2, '#ff8a4c', .3, .9); h.position.y = 1.9; dish.add(h);
+    dish.position.y = 1.95; dish.rotation.set(-.72, 0, -.62); com.add(dish);
+    part(com, 'Comms dish', () => { say('Ping sent. An email works even better.'); pingDish(3); }, 'dish');
+  }
+  function pingDish(n) { const q = dish.getWorldQuaternion(new T.Quaternion()), d = V(0, 1, 0).applyQuaternion(q), p = dish.getWorldPosition(V(0, 0, 0)).addScaledVector(d, 1.6); for (let i = 0; i < n; i++) wait(i * .28).then(() => ringAt(p, 5, d, 1.7)); }
+  lamp(P.com.x + 1.5, P.com.y + 3.4, P.com.z + 2, '#ffb27a', 18);
+
+  /* ---------- shuttles, and the dock they use ---------- */
+  const ships = [];
+  function shuttle(col) {
+    const g = new T.Group(); const hull = lathe([[0, -1.25], [.24, -1.22], [.36, -1.0], [.42, -.4], [.4, .25], [.28, .85], [.12, 1.18], [0, 1.26]], M.shell, 24); hull.rotation.z = -Math.PI / 2; hull.scale.set(.82, 1, 1.15);
+    const can = mesh(new T.SphereGeometry(.3, 20, 14), M.glass, .42, .15, 0); can.scale.set(1.7, .75, .95);
+    const stripe = mesh(cyl(.432, .432, .26, 24), col, -.3, 0, 0); stripe.rotation.z = Math.PI / 2; stripe.scale.set(.82, 1, 1.15);
+    const wing = mesh(rbox(.75, .06, 2.1, .02, .1), col, -.62, -.05, 0), fin = mesh(rbox(.5, .5, .06, .02, .1), M.shell, -.9, .42, 0);
+    const eng = mesh(cyl(.2, .26, .2, 20), M.hull, -1.28, 0, 0); eng.rotation.z = Math.PI / 2; const jet = halo(1.3, '#ffab6b', .55, .95); jet.position.x = -1.5;
+    g.add(hull, can, stripe, wing, fin, eng, jet); g.userData.jet = jet; return g;
+  }
+  const dock = new T.Group(); dock.position.set(1.7, -.35, 9.6); plat.core.add(dock);
+  dock.add(mesh(rbox(1.5, .22, 7.2, .06), M.pale, 0, 0, 0), mesh(rbox(.5, .3, 7, .05), M.hull, 0, -.22, 0));
+  for (let i = 0; i < 6; i++) [-.6, .6].forEach(x => { const l = mesh(rbox(.1, .05, .5, .015), M.warm, x, .125, -2.9 + i * 1.18, false); dock.add(l); });
+  [[-2.5, 1.7, M.orange, 'Client shuttle'], [2.5, .2, M.blue, 'Client shuttle'], [-2.5, -1.4, M.sand, 'Client shuttle']].forEach(([x, z, col, n], i) => {
+    dock.add(mesh(rbox(2.0, .14, .4, .04), M.hull, x * .45, 0, z), (() => { const p = mesh(cyl(1.0, 1.1, .14, 7), M.pale, x, 0, z); return p; })());
+    const s = shuttle(col), home = V(x, .72, z); s.position.copy(home); s.rotation.y = x < 0 ? Math.PI : 0; dock.add(s);
+    const sh = { s, home, ry: s.rotation.y, fly: 0, ph: i * 2 }; ships.push(sh);
+    part(s, n, () => { if (sh.fly) return; sh.fly = 1; say('Client run: off with a delivery, back for the next one.'); const dir = x < 0 ? -1 : 1;
+      const path = new T.CatmullRomCurve3([home, home.clone().add(V(dir * 5, .8, 0)), home.clone().add(V(dir * 13, 5, 5)), home.clone().add(V(dir * 8, 8, 14)), home.clone().add(V(-dir * 6, 6, 12)), home.clone().add(V(-dir * 7, 3.2, 3)), home.clone().add(V(-dir * 2.4, 1.1, 0)), home]);
+      const lut = path.getSpacedPoints(200), a = V(0, 0, 0), b = V(0, 0, 0); tween(6.5, t => { const e = ease.io(t) * .35 + t * .65; onLut(lut, e, a); onLut(lut, Math.min(1, e + .012), b); s.position.copy(a); const d = b.clone().sub(a); if (d.lengthSq() > 1e-6 && t < .985) { s.rotation.y = Math.atan2(-d.z, d.x); s.rotation.z = Math.atan2(d.y, Math.hypot(d.x, d.z)); } }, ease.lin).then(() => { s.position.copy(home); s.rotation.set(0, sh.ry, 0); sh.fly = 0; need(); }); });
+  });
+  /* one always on the move, far out */
+  const rover = shuttle(M.orange); rover.scale.setScalar(1.15); scene.add(rover);
+  const roverPath = new T.CatmullRomCurve3([V(-34, 3, 10), V(-20, 8, -26), V(10, 11, -34), V(34, 9, -20), V(36, 1, 8), V(14, -4, 21), V(-14, -4.5, 20)], true).getSpacedPoints(600); let roverT = .62;
+  part(rover, 'Supply run', () => say('Supply run. It never lands, a bit like the on-call rota.'));
+
+  /* ---------- rubber duck ---------- */
+  const duck = group(mesh(new T.SphereGeometry(.34, 22, 16), M.duck, 0, .27, 0), mesh(new T.SphereGeometry(.23, 20, 14), M.duck, .2, .66, 0));
+  duck.children[0].scale.set(1.2, .8, 1); { const b = mesh(new T.ConeGeometry(.1, .2, 12), M.orange, .46, .64, 0); b.rotation.z = -Math.PI / 2; b.scale.z = 1.5; const tl = mesh(new T.ConeGeometry(.13, .28, 10), M.duck, -.42, .42, 0); tl.rotation.z = .9; duck.add(b, tl); [.11, -.11].forEach(z => duck.add(mesh(new T.SphereGeometry(.035, 8, 6), M.dark, .36, .74, z, false))); }
+  duck.position.set(-3.15, 0, 4.15); duck.rotation.y = -.9; plat.core.add(duck);
+  part(duck, 'Rubber duck', () => { say('Quack. Now explain the bug to it, line by line.'); tween(.9, t => { const s = Math.abs(Math.sin(t * Math.PI * 3)) * (1 - t); duck.position.y = s * 1.3; duck.scale.set(1 + s * -.12, 1 + s * .22, 1 + s * -.12); }, ease.lin); });
+  lamp(0, 6.2, 5.5, '#ffd9b8', 70, 22);
+
+  /* ---------- a few wisps close by, for depth ---------- */
+  const puffT = tex(256, 256, c => { for (let i = 0; i < 46; i++) { const a = Math.random() * 7, r = Math.pow(Math.random(), .7) * 74, x = 128 + Math.cos(a) * r, y = 128 + Math.sin(a) * r * .55, s = 18 + Math.random() * 34, g = c.createRadialGradient(x, y, 0, x, y, s); g.addColorStop(0, 'rgba(255,255,255,.16)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, 256, 256); } });
+  const wispM = new T.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, opacity: .8, toneMapped: false }), wisps = [];
+  for (let i = 0; i < 16; i++) { const s = new T.Sprite(wispM), a = i / 16 * Math.PI * 2; s.position.set(Math.cos(a) * (24 + (i * 7) % 20), -7.2 + (i % 4) * .9, Math.sin(a) * (22 + (i * 11) % 18) - 3); s.scale.set(17 + (i * 5) % 12, 7 + (i * 3) % 5, 1); wisps.push(s); scene.add(s); }
+
+  /* ---------- request: gateway → pod → database → pod → out ---------- */
+  const pk = group(mesh(new T.SphereGeometry(.24, 18, 12), M.warm, 0, 0, 0, false)); { const h = halo(3.2, '#ff7a35', .85, 1); pk.add(h); } pk.visible = false; scene.add(pk);
+  const tail = Array.from({ length: 14 }, (_, i) => { const s = halo(1.5 * (1 - i / 16), '#ff7a35', .5 * (1 - i / 14), .7 * (1 - i / 14)); s.visible = false; scene.add(s); return s; });
+  let sending = false;
+  async function sendRequest() {
+    if (sending) return; sending = true; const btn = $('#send'); btn.disabled = true;
+    const t0 = performance.now(), up = pods.filter(p => !p.down), pod = up[Math.floor(Math.random() * up.length)] || pods[0], dbn = Object.keys(silos)[Math.floor(Math.random() * 4)];
+    const pt = pod.g.getWorldPosition(V(0, 0, 0)).add(V(0, pod.h + 1.0, 0)), db = silos[dbn].g.getWorldPosition(V(0, 0, 0)).add(V(0, silos[dbn].top + .4, 0));
+    const gA = gate.localToWorld(V(-6, 3.6, 0)), gB = gate.localToWorld(V(-1.7, 2.15, 0)), gC = gate.localToWorld(V(1.2, 2.1, 0)), sky = gate.localToWorld(V(-26, 13, 4));
+    const tube = k => { const l = tubes[k]; return [0, 30, 60, 90, 120].map(i => l[i].clone()); };
+    const legs = [
+      [[sky, gA, gB, gC], 0, `In through the gateway. Load balancer picks a healthy pod.`, 1.5],
+      [[gC, ...tube('gatecore'), pt], 1, `${pod.name} takes the request.`, 1.7],
+      [[pt, ...tube('coredata'), db], 2, `${dbn} looks it up.`, 1.9],
+      [[db, ...tube('coredata').reverse(), pt], 3, `Back at ${pod.name} with the result.`, 1.7],
+      [[pt, ...tube('gatecore').reverse(), gC, gB, gA, sky], 4, '', 1.9]
+    ];
+    pk.visible = true; tail.forEach(s => s.visible = !RM); const hist = [];
+    for (const [pts, step, text, dur] of legs) {
+      trace(step, text || 'Reply on its way out.'); const lut = new T.CatmullRomCurve3(pts, false, 'centripetal').getSpacedPoints(160);
+      if (step === 2 || step === 4) bounce(pod); if (step === 3) openSilo(dbn, .25);
+      await tween(dur, t => { onLut(lut, t, pk.position); hist.unshift(pk.position.clone()); hist.length = Math.min(hist.length, 44); tail.forEach((s, i) => { const h = hist[Math.min(hist.length - 1, 1 + i * 2)]; if (h) s.position.copy(h); }); }, ease.io);
+      if (RM) await wait(.9);
+    }
+    pk.visible = false; tail.forEach(s => s.visible = false);
+    trace(4, `200 OK in ${((performance.now() - t0) / 1000).toFixed(1)} seconds. Production is a lot faster.`);
+    readTimer = setTimeout(() => readEl.classList.remove('on'), 5200); sending = false; btn.disabled = false; need();
+  }
+  const bounce = p => { if (!p.down) tween(.6, t => { p.up.position.y = Math.sin(t * Math.PI) * .5; }); };
+  $('#send').addEventListener('click', sendRequest);
+
+  /* ---------- day ↔ night ---------- */
+  const C = (a, b) => { const x = new T.Color(a), y = new T.Color(b), o = new T.Color(); return n => o.copy(x).lerp(y, n); };
+  const cSun = C('#fff1dc', '#9db8ff'), cHs = C('#dbeaff', '#3d56a0'), cHg = C('#ffe9d6', '#2a2238'), cGlow = C('#4d9df0', '#b9dcff'), cWarm = C('#ff7a35', '#ffb27a'), cWisp = C('#ffffff', '#3a4f88'), cWire = C('#2f62ad', '#9cc8ff');
+  let N = isNight() ? 1 : 0;
+  function applyN(n) {
+    N = n; U.uN.value = n; sun.color.copy(cSun(n)); sun.intensity = lerp(2.35, .62, n);
+    hemi.color.copy(cHs(n)); hemi.groundColor.copy(cHg(n)); hemi.intensity = lerp(.5, .42, n);
+    const env = envs[n > .5 ? 1 : 0]; if (scene.environment !== env) scene.environment = env;
+    lamps.forEach(l => { l.intensity = l.userData.p * n * .5; l.visible = n > .01; });
+    M.glow.color.copy(cGlow(n)); M.warm.color.copy(cWarm(n)); wires.material.color.copy(cWire(n));
+    lit.forEach(([m, d, k]) => { m.emissiveIntensity = lerp(d, k, n); });
+    halos.forEach(h => { h.material.opacity = lerp(h.userData.o[0], h.userData.o[1], n); });
+    wispM.color.copy(cWisp(n)); wispM.opacity = lerp(.8, .5, n); winM.color.copy(cWin(n)); winM.emissiveIntensity = n * 2.4;
+    gl.toneMappingExposure = lerp(.98, 1.12, n); need();
+  }
+  onMode = night => { const a = N, b = night ? 1 : 0; tween(1.3, t => applyN(lerp(a, b, t))); };
+
+  /* ---------- camera: each stop frames one part of the station ---------- */
+  const mid = (a, b, t = .5) => P[a].clone().lerp(P[b], t), up3 = (p, y) => p.clone().add(V(0, y, 0));
+  /* target, azimuth, elevation, radius that has to fit */
+  const shots = {
+    hero: [V(1.0, 2.3, -4), -.20, .185, 14.9], ibm: [V(-2.8, .6, 2.2), -.42, .27, 9.2], freelance: [V(1.7, .2, 9.6), .55, .52, 4.9],
+    services: [up3(P.core, .7), .0, .66, 6.2], gateway: [up3(P.gate, 1.4), -.12, .21, 4.5], pipeline: [up3(P.pipe, 2.4), .10, .17, 5.2],
+    data: [up3(P.data, 1.6), .72, .27, 5.1], billing: [up3(P.bill, 2.0), -.36, .13, 3.9], social: [up3(P.soc, 2.3), -.15, .16, 4.2],
+    education: [up3(P.edu, 1.75), .46, .17, 3.9], contact: [up3(P.com, 1.6), -.2, .07, 4.6]
+  };
+  const list = stops.map(s => shots[s.dataset.shot]);
+  let W = 1, H = 1;
+  function resize() { W = innerWidth; H = innerHeight; gl.setSize(W, H, false); cam.aspect = W / H; need(); }
+  /* the part of the screen the station may use, as fractions: x0,x1,y0,y1 */
+  function frame(hero) {
+    if (small()) return hero ? (W > H * 1.3 ? [.46, 1, .04, .98] : [0, 1, .09, .56]) : [0, 1, .1, .56];
+    if (hero) return [.37, 1.0, .10, .92];
+    const col = Math.min(520, W * .37), g = clamp(W * .044, 20, 72); return [(g + col + W * .045) / W, 1, .10, .94];
+  }
+  const cur = { a: at, yaw: 0, pit: 0 }, look = { yaw: 0, pit: 0 }, tgt = V(0, 0, 0);
+  const S = { az: 0, el: 0, r: 0, f: [0, 1, 0, 1] };
+  function placeCamera() {
+    const i = clamp(Math.floor(cur.a), 0, list.length - 1), j = Math.min(i + 1, list.length - 1), t = clamp(cur.a - i, 0, 1), A = list[i], B = list[j];
+    tgt.lerpVectors(A[0], B[0], t); S.az = lerp(A[1], B[1], t) + cur.yaw; S.el = clamp(lerp(A[2], B[2], t) + cur.pit, .02, 1.35);
+    const far = A[0].distanceTo(B[0]); S.r = lerp(A[3], B[3], t) + Math.sin(t * Math.PI) * Math.min(6, far * .22);
+    const fa = frame(i === 0), fb = frame(j === 0); S.f = fa.map((v, k) => lerp(v, fb[k], t));
+    const [x0, x1, y0, y1] = S.f, half = Math.tan(cam.fov * Math.PI / 360), hv = Math.atan(half * (y1 - y0)), hh = Math.atan(half * cam.aspect * (x1 - x0)), d = S.r / Math.sin(Math.min(hv, hh));
+    cam.position.set(tgt.x + d * Math.sin(S.az) * Math.cos(S.el), tgt.y + d * Math.sin(S.el), tgt.z + d * Math.cos(S.az) * Math.cos(S.el));
+    cam.position.y = Math.max(cam.position.y, SEA_Y + 9); cam.lookAt(tgt);
+    cam.setViewOffset(W, H, -((x0 + x1) / 2 - .5) * W, -((y0 + y1) / 2 - .5) * H, W, H); cam.updateMatrixWorld();
+  }
+
+  /* ---------- pointer: drag turns the view 1:1, a clean tap activates ---------- */
+  const ray = new T.Raycaster(), ndc = new T.Vector2(), nameEl = $('#name');
+  let hot = null, press = null, mx = -1, my = -1, moved = false;
+  function pick(x, y) {
+    ndc.set(x / W * 2 - 1, -(y / H) * 2 + 1); ray.setFromCamera(ndc, cam);
+    let best = null; for (const p of live) { if (!p.obj.visible) continue; const h = ray.intersectObject(p.obj, true).find(q => q.object.type !== 'Sprite' && q.object.type !== 'Points' && q.object.type !== 'LineSegments'); if (h && (!best || h.distance < best[0] - .001 || (Math.abs(h.distance - best[0]) < .01))) best = [h.distance, p]; }
+    return best && best[1];
+  }
+  function setHot(p) { if (p === hot) return; if (hot) hot.to = 0; hot = p; if (p) { p.to = 1; nameEl.textContent = p.name; } nameEl.classList.toggle('on', !!p); canvas.classList.toggle('hot', !!p); need(); }
+  canvas.addEventListener('pointerdown', e => { if (e.button) return; press = { x: e.clientX, y: e.clientY, yaw: look.yaw, pit: look.pit, t: performance.now(), far: false, id: e.pointerId, touch: e.pointerType === 'touch' }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
+  canvas.addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY; moved = e.pointerType !== 'touch';
+    if (press && press.id === e.pointerId) {
+      const dx = e.clientX - press.x, dy = e.clientY - press.y; if (!press.far && Math.hypot(dx, dy) > 7) { press.far = true; canvas.classList.add('drag'); setHot(null); }
+      if (press.far) { look.yaw = clamp(press.yaw - dx * .0042, -1.15, 1.15); if (!press.touch) look.pit = clamp(press.pit + dy * .003, -.28, .5); cur.yaw = look.yaw; cur.pit = look.pit; }
+    }
+    if (hot || moved) nameEl.style.transform = `translate(${clamp(mx + 16, 8, W - nameEl.offsetWidth - 8)}px,${clamp(my + 18, 8, H - 40)}px)`; need();
+  });
+  const release = e => { if (!press || press.id !== e.pointerId) return; const tap = !press.far && e.type === 'pointerup'; press = null; canvas.classList.remove('drag'); if (tap) { const p = pick(e.clientX, e.clientY); if (p) p.act(); } need(); };
+  canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('pointerleave', () => { moved = false; setHot(null); });
+  document.addEventListener('pointerover', e => { if (e.target !== canvas) { moved = false; setHot(null); } });
+  /* hovering a skill in the list lifts the thing it names */
+  $$('.skills li[data-part]').forEach(li => {
+    const k = li.dataset.part, get = () => k === 'cluster' ? pods.map(p => p.g.userData.part) : [parts[k]].filter(Boolean);
+    li.addEventListener('mouseenter', () => { get().forEach(p => p.to = 1); need(); }); li.addEventListener('mouseleave', () => { get().forEach(p => p.to = 0); need(); });
+    li.addEventListener('click', () => { const g = get(); if (k === 'cluster') g[Math.floor(Math.random() * g.length)].act(); else if (g[0]) g[0].act(); });
+  });
+
+  /* ---------- hero labels ---------- */
+  const tagBox = $('#tags'), tags = $$('#tags a').map(el => ({ el, p: { services: V(0, 3.5, -1), gateway: up3(P.gate, 4.3), pipeline: up3(P.pipe, 6.5), data: up3(P.data, 4.8) }[el.dataset.at] }));
+  function placeTags() {
+    const show = cur.a < .12 && !press?.far; tagBox.classList.toggle('on', show); if (!show) return;
+    tags.forEach(({ el, p }) => { _p.copy(p).project(cam); const hw = el.offsetWidth / 2 + 10; el.style.transform = `translate(${clamp((_p.x * .5 + .5) * W, hw, W - hw).toFixed(1)}px,${((-_p.y * .5 + .5) * H).toFixed(1)}px) translate(-50%,-100%) translateY(-15px)`; });
+  }
+
+  /* ---------- loop ---------- */
+  let dirty = true, last = performance.now(), time = 0, slow = 0, frames = 0, shade = 0, stopI = 0; function need() { dirty = true; }
+  function ambient(dt) {
+    time += dt; U.uT.value = time;
+    moveCapsules(dt); boost.gate = Math.max(0, boost.gate - dt * 2.5); boost.belt = Math.max(0, boost.belt - dt * 1.6);
+    spin.forEach(([g, v]) => { g.rotation.z += v * dt * (1 + boost.gate); });
+    crates.forEach(c => { c.userData.t = (c.userData.t + dt * .055 * (1 + boost.belt)) % 1; const t = c.userData.t, x = -3.1 + t * 6.2; c.position.set(x, .83, 0); c.scale.setScalar(Math.max(.001, Math.min(1, t * 14, (1 - t) * 14))); c.children[0].material = x < -1.9 ? M.pale : x < 1.9 ? M.shell : M.orange; c.children[1].material = x < 0 ? M.warm : M.glow; });
+    radar.rotation.y += dt * 1.1; cloud.rotation.y += dt * .14; const o = vec.userData.orb; o.rotation.y += dt * .3;
+    ships.forEach(s => { if (!s.fly) s.s.position.y = s.home.y + Math.sin(time * 1.3 + s.ph) * .06; });
+    roverT = (roverT + dt * .011) % 1; onLut(roverPath, roverT, rover.position); onLut(roverPath, (roverT + .004) % 1, _p); _d.subVectors(_p, rover.position); rover.rotation.set(0, Math.atan2(-_d.z, _d.x), Math.atan2(_d.y, Math.hypot(_d.x, _d.z)));
+    const hub = soc.userData.hub; hub.rotation.y += dt * .6; const wp = wires.geometry.attributes.position; let w = 0;
+    folk.forEach((f, i) => { f.kick = Math.max(0, f.kick - dt * 1.4); const a = f.a + time * .1, r = f.r + Math.sin(f.kick * Math.PI) * .5; f.g.position.set(Math.cos(a) * r, f.y + Math.sin(time * .9 + i) * .09, Math.sin(a) * r); f.g.rotation.y = Math.atan2(cam.position.x - P.soc.x, cam.position.z - P.soc.z); f.v.copy(f.g.position); });
+    folk.forEach((f, i) => { wp.setXYZ(w++, 0, hubY, 0); wp.setXYZ(w++, f.v.x, f.v.y, f.v.z); const n = folk[(i + 1) % folk.length].v; wp.setXYZ(w++, f.v.x, f.v.y, f.v.z); wp.setXYZ(w++, n.x, n.y, n.z); }); wp.needsUpdate = true;
+    const cd = bill.userData.card; cd.position.y = 1.35 + Math.sin(time * 1.1) * .07;
+    wisps.forEach((s, i) => { s.position.x += dt * (.25 + (i % 3) * .1); if (s.position.x > 50) s.position.x = -50; });
+  }
+  function loop(now) {
+    requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(raw, .05); last = now;
+    if (RM && !dirty) return;
+    for (const t of tweens) { t.t += Math.min(raw, .1); const k = Math.min(1, t.t / t.dur); t.fn(t.e(k), k); if (k >= 1) { tweens.delete(t); t.done(); } }
+    if (!RM) ambient(dt);
+    const k = RM ? 1 : 1 - Math.exp(-dt / .11);
+    cur.a += (at - cur.a) * k; if (Math.abs(at - cur.a) < .0004) cur.a = at;
+    const si = Math.round(at); if (si !== stopI) { stopI = si; look.yaw = look.pit = 0; }   /* new stop, view re-centres */
+    if (!press) { const q = RM ? 1 : 1 - Math.exp(-dt / .22); cur.yaw += (look.yaw - cur.yaw) * q; cur.pit += (look.pit - cur.pit) * q; }
+    live.forEach(p => { if (p.lift !== p.to) { p.lift += (p.to - p.lift) * (RM ? 1 : Math.min(1, dt * 14)); if (Math.abs(p.lift - p.to) < .004) p.lift = p.to; const s = 1 + p.lift * .05; if (p.obj !== duck) p.obj.scale.set(s, s, s); } });
+    placeCamera(); if (moved && !press) setHot(pick(mx, my)); placeTags();
+    gl.shadowMap.needsUpdate = RM || tweens.size > 0 || ++shade % 3 === 0;   /* shadows at a third of the frame rate unless something is moving fast */
+    gl.render(scene, cam); dirty = false;
+    /* drop resolution once if the device can't keep up */
+    if (!RM && document.visibilityState === 'visible' && raw < .5) { frames++; slow += raw; if (frames === 70) { const avg = slow / frames; if (avg > .026 && dpr > .8) { dpr = Math.max(.75, dpr * (avg > .045 ? .6 : .8)); gl.setPixelRatio(dpr); gl.setSize(W, H, false); if (avg > .045) { sun.shadow.mapSize.set(1024, 1024); sun.shadow.map?.dispose(); sun.shadow.map = null; } } frames = slow = 0; } }
+  }
+  addEventListener('resize', resize); addEventListener('scroll', need, { passive: true });
+  resize(); ambient(0);
+  const start = N; applyN(1 - start); gl.compile(scene, cam); applyN(start);   /* build shaders for both skies now, so the first switch doesn't stutter */
+  cur.a = at; placeCamera(); gl.shadowMap.needsUpdate = true; gl.render(scene, cam);
+  canvas.classList.add('on'); requestAnimationFrame(loop);
+}
+
+/* ---------- boot: the page is complete without this; 3D is a bonus ---------- */
+(async () => {
+  try {
+    if (!window.THREE) throw new Error('three.js did not load');
+    if (document.fonts) await Promise.race([Promise.all([document.fonts.load('700 40px Archivo'), document.fonts.load('600 40px Archivo')]), new Promise(r => setTimeout(r, 2500))]);
+    station();
+  } catch (e) { console.warn('Showing the page without the 3D station:', e.message); root.classList.add('flat'); }
+})();
+</script>
+</body>
 </html>
